@@ -9,14 +9,14 @@ class ProjectsController < ApplicationController
   end
 
   def new
-    @project = Project.new
+    @project = current_user.projects.build
   end
 
   def edit
   end
 
   def create
-    @project = Project.new(project_params)
+    @project = current_user.projects.build(project_params)
 
     respond_to do |format|
       if @project.save
@@ -52,7 +52,9 @@ class ProjectsController < ApplicationController
 
   private
     def set_project
-      @project = Project.find(params.expect(:id))
+      @project = current_user.projects.find(params.expect(:id))
+    rescue ActiveRecord::RecordNotFound
+      redirect_to projects_path, alert: "Project not found."
     end
 
     def project_params
