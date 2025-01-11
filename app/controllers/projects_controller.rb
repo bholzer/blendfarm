@@ -53,8 +53,6 @@ class ProjectsController < ApplicationController
   private
     def set_project
       @project = current_user.projects.find(params.expect(:id))
-    rescue ActiveRecord::RecordNotFound
-      redirect_to projects_path, alert: "Project not found."
     end
 
     def project_params
