@@ -1,25 +1,29 @@
 <%= form_with(model: project) do |form| %>
-  <% if project.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(project.errors.count, "error") %> prohibited this project from being saved:</h2>
+  <div class="flex flex-col gap-4">
+    <% if project.errors.any? %>
+      <div style="color: red">
+        <h2><%= pluralize(project.errors.count, "error") %> prohibited this project from being saved:</h2>
 
-      <ul>
-        <% project.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
+        <ul>
+          <% project.errors.each do |error| %>
+            <li><%= error.full_message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div>
+      <%= form.label :name, class: "text-md font-bold" do %>
+        Name<span class="text-red-500">*</span>
+      <% end %>
+      <%= form.text_field :name, class: "w-full mt-2 block py-1.5 px-3 rounded-md bg-white outline-1 focus:outline-2" %>
     </div>
-  <% end %>
-
-  <div>
-    <%= form.label :name, style: "display: block" %>
-    <%= form.text_field :name %>
-  </div>
-  <div>
-    <%= form.label :description, style: "display: block" %>
-    <%= form.text_area :description %>
-  </div>
-  <div>
-    <%= form.submit %>
+    <div class="mt-2">
+      <%= form.label :description, class: "block text-md font-bold"  %>
+      <%= form.text_area :description, class: "w-full mt-2 block py-1.5 px-3 rounded-md bg-white outline-1 focus:outline-2" %>
+    </div>
+    <div class="mt-2">
+      <%= form.submit "Create Project", class: "bg-slate-800 rounded py-2 px-4 text-slate-200 hover:bg-slate-950" %>
+    </div>
   </div>
 <% end %>
