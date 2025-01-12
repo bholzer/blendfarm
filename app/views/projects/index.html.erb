@@ -3,18 +3,18 @@
 
 <% content_for :title, "Projects" %>
 
-<h1>Projects</h1>
+<div class="flex mb-10">
+  <span class="text-4xl font-extrabold block grow">Projects</span>
+  <button class="bg-slate-800 rounded px-2 text-slate-200">
+    <%= link_to "New Project", new_project_path %>
+  </button>
+</div>
 
-<div id="projects">
+<div id="projects" class="flex flex-col divide-y divide-solid divide-slate-300">
   <% @projects.each do |project| %>
-    <%= render project %>
-    <p>
-      <%= link_to "Show this project", project %>
-    </p>
+    <div class="py-5">
+      <%= render partial: "projects/card", locals: {project: project} %>
+    </div>
   <% end %>
 </div>
 
-<%= link_to "New project", new_project_path %>
-<%= form_with url: destroy_user_session_path, method: :delete do |form| %>
-  <%= form.submit "Logout" %>
-<% end %>

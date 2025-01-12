@@ -1,21 +1,23 @@
-<nav data-controller="nav" class="fixed top-0 flex w-full bg-indigo-500 border-b border-indigo-300">
+<nav data-controller="nav" class="fixed top-0 flex w-full bg-slate-800 border-b border-slate-300 shadow-md">
   <div class="flex w-full items-stretch px-8 h-12">
     <!-- logo/brand -->
     <div class="flex w-full">
-      <a href="<%= root_path %>" class="flex flex-initial items-center text-xl font-semibold text-slate-200 hover:text-slate-100">
-        <span>Farm</span>
-      </a>
+      <div class="flex grow">
+        <a href="<%= root_path %>" class="flex px-2 flex-initial items-center text-xl font-semibold text-slate-50">
+          <span>Farm</span>
+        </a>
+      </div>
 
       <!-- nav links -->
-      <div class="flex grow">
-        <ul class="flex grow justify-end text-slate-200">
-          <li class="flex hover:bg-indigo-600 hover:text-slate-100">
+      <div class="flex">
+        <ul class="flex grow justify-end text-slate-50 group">
+          <li class="flex group-hover:text-slate-400 hover:!text-slate-50">
             <%= link_to "Projects", projects_path, class: "px-4 flex items-center justify-center" %>
           </li>
-          <li class="flex hover:bg-indigo-600 hover:text-slate-100">
+          <li class="flex group-hover:text-slate-400 hover:!text-slate-50">
             <%= link_to "Other", projects_path, class: "px-4 flex items-center justify-center" %>
           </li>
-          <li class="flex hover:bg-indigo-600 hover:text-slate-100">
+          <li class="flex group-hover:text-slate-400 hover:!text-slate-50">
             <%= link_to "Log Out", destroy_user_session_path, method: :delete, class: "px-4 flex items-center justify-center" %>
           </li>
         </ul>

@@ -1,12 +1,11 @@
 <div id="<%= dom_id project %>">
+  <h2 class="text-xl font-bold"><%= project.name %></h2>
   <p>
-    <strong>Name:</strong>
-    <%= project.name %>
+    <% if project.description.present? %>
+      <em>Description:</em>
+      <%= project.description %>
+    <% else %>
+      <em>No description</em>
+    <% end %>
   </p>
-
-  <p>
-    <strong>User:</strong>
-    <%= project.user_id %>
-  </p>
-
 </div>
