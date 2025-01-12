@@ -25,9 +25,7 @@
       <!-- Card Footer -->
       <div class="flex pt-4 items-center">
         <div class="grow">
-          <button class="bg-slate-800 rounded py-2 px-4 text-slate-200 hover:bg-slate-950">
-            <%= link_to "Open", project_path(project) %>
-          </button>
+          <%= link_to "Open", project_path(project), class: "content-center bg-slate-800 rounded px-4 py-2 text-slate-200 hover:bg-slate-950" %>
         </div>
         <p class="flex">
           <span>Created <%= time_ago_in_words(project.created_at) %> ago &nbsp;</span>

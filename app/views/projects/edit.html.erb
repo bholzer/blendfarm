@@ -1,12 +1,18 @@
 <% content_for :title, "Editing project" %>
 
-<h1>Editing project</h1>
+<p style="color: green"><%= notice %></p>
+<p style="color: red"><%= alert %></p>
 
-<%= render "form", project: @project %>
 
-<br>
-
-<div>
-  <%= link_to "Show this project", @project %> |
-  <%= link_to "Back to projects", projects_path %>
+<div class="flex gap-2 mb-10">
+  <span class="text-4xl font-extrabold block grow">Editing Project</span>
+  <%= link_to "Back to all projects", projects_path, class: "content-center bg-slate-800 rounded px-4 text-slate-200" %>
+  <%= link_to "Back to this project", project_path(@project), class: "content-center bg-slate-800 rounded px-4 text-slate-200" %>
 </div>
+
+<div class="rounded-lg border-2 border-gray-200 overflow-hidden group">
+  <div class="p-4">
+    <%= render "form", project: @project %>
+  </div>
+</div>
+
