@@ -13,7 +13,6 @@ require 'rails_helper'
 # sticking to rails and rspec-rails APIs to keep things simple and stable.
 
 RSpec.describe "/projects", type: :request do
-  
   # This should return the minimal set of attributes required to create a valid
   # Project. As you add validations to Project, be sure to
   # adjust the attributes here as well.
@@ -25,9 +24,15 @@ RSpec.describe "/projects", type: :request do
     skip("Add a hash of attributes invalid for your model")
   }
 
+  let(:user) { create(:user) }
+
+  before(:each) do
+    sign_in(user)
+  end
+
   describe "GET /index" do
     it "renders a successful response" do
-      Project.create! valid_attributes
+      create(:project, user: user)
       get projects_url
       expect(response).to be_successful
     end
@@ -35,7 +40,7 @@ RSpec.describe "/projects", type: :request do
 
   describe "GET /show" do
     it "renders a successful response" do
-      project = Project.create! valid_attributes
+      project = create(:project, user: user)
       get project_url(project)
       expect(response).to be_successful
     end
@@ -50,7 +55,7 @@ RSpec.describe "/projects", type: :request do
 
   describe "GET /edit" do
     it "renders a successful response" do
-      project = Project.create! valid_attributes
+      project = create(:project, user: user)
       get edit_project_url(project)
       expect(response).to be_successful
     end

@@ -5,12 +5,12 @@
 
 <div class="flex mb-10">
   <span class="text-4xl font-extrabold block grow">Projects</span>
-  <button class="bg-slate-800 rounded px-2 text-slate-200">
+  <button class="bg-slate-800 rounded px-4 text-slate-200">
     <%= link_to "New Project", new_project_path %>
   </button>
 </div>
 
-<div id="projects" class="flex flex-col divide-y divide-solid divide-slate-300">
+<div id="projects" class="flex flex-col">
   <% @projects.each do |project| %>
     <div class="py-5">
       <%= render partial: "projects/card", locals: {project: project} %>

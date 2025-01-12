@@ -1,18 +1,19 @@
-<div class="overflow-hidden group">
-  <div id="<%= dom_id project %>">
-    <div class="flex mb-2 items-center">
-      <h2 class="text-xl font-bold grow"><%= project.name %></h2>
-      <%= link_to project_path(project), class: "hover:underline" do %>
-        <span>Open&#8594;</span>
-      <% end %>
+<div class="rounded-lg border-2 border-gray-200 overflow-hidden group">
+  <div class="p-4">
+    <div id="<%= dom_id project %>">
+      <h2 class="mb-2 text-xl font-bold grow"><%= project.name %></h2>
+      <p>
+        <% if project.description.present? %>
+          <%= project.description %>
+        <% else %>
+          <em>No description</em>
+        <% end %>
+      </p>
+      <div class="flex pt-4">
+        <button class="bg-slate-800 rounded py-2 px-4 text-slate-200 hover:bg-slate-950">
+          <%= link_to "Open", project_path(project) %>
+        </button>
+      </div>
     </div>
-    <p>
-      <% if project.description.present? %>
-        <em>Description:</em>
-        <%= project.description %>
-      <% else %>
-        <em>No description</em>
-      <% end %>
-    </p>
   </div>
 </div>
