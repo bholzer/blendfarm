@@ -52,10 +52,10 @@ class ProjectsController < ApplicationController
 
   private
     def set_project
-      @project = current_user.projects.find(params.expect(:id))
+      @project = Project.find(params.expect(:id))
     end
 
     def project_params
-      params.expect(project: [ :name, :description ])
+      params.require(:project).permit([ :name, :description, assets: [] ])
     end
 end

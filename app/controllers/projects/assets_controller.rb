@@ -5,10 +5,8 @@ class Projects::AssetsController < ApplicationController
   end
 
   def create
-    Rails.logger.info params
-    asset_params.each do |asset|
-      @project.assets.attach(asset)
-    end
+    Rails.logger.debug "Asset params: #{asset_params}"
+    @project.update(assets: asset_params)
   end
 
   private

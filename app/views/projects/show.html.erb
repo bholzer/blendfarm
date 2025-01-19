@@ -18,23 +18,23 @@
       <% end %>
     </p>
 
+    <% @project.assets.each do |asset| %>
+      <%= image_tag asset.variant(resize_to_limit: [100, 100]) %>
+    <% end %>
     <div>
-      <%= form_with url: project_assets_path(@project), method: :post do |form| %>
+      <%= form_with model: @project do |form| %>
         <%= form.label :assets %>
-        <%
-=begin%>
- <% @project.assets.each do |asset| %>
+        <% @project.assets.each do |asset| %>
           <%= form.hidden_field :assets, multiple: true, value: asset.signed_id %>
         <% end %> 
-<%
-=end%>
+
         <%= form.file_field :assets, multiple: true, direct_upload: true %>
         <%= form.submit "Upload" %>
       <% end %>
     </div>
   </div>
   <div class="flex gap-2 pt-4 items-center">
-    <%= link_to "Edit this project", edit_project_path(@project), class: "content-center bg-slate-800 rounded px-4 py-2 text-slate-200 hover:bg-slate-950" %>
-    <%= button_to "Destroy this project", @project, method: :delete, class: "content-center bg-red-600 rounded px-4 py-2 text-slate-200 hover:bg-slate-950" %>
+    <%= link_to "Edit project", edit_project_path(@project), class: "content-center bg-slate-800 rounded px-4 py-2 text-slate-200 hover:bg-slate-950" %>
+    <%= button_to "Destroy project", @project, method: :delete, class: "content-center bg-red-600 rounded px-4 py-2 text-slate-200 hover:bg-slate-950" %>
   </div>
 </div>
