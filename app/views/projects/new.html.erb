@@ -1,17 +1,12 @@
 <% content_for :title, "New project" %>
+<% content_for :page_links do %>
+  <%= render "shared/button_links", buttons: [
+    { text: "Back to projects", path: projects_path }
+  ] %>
+<% end %>
 
-<p style="color: green"><%= notice %></p>
-<p style="color: red"><%= alert %></p>
+<%= render "shared/card" do %>
+  <%= render "form", project: @project %>
+<% end %>
 
-
-<div class="flex mb-10">
-  <span class="text-4xl font-extrabold block grow dark:text-white">New Project</span>
-  <%= link_to "Back to projects", projects_path, class: "content-center bg-blue-600 hover:bg-blue-700 rounded-lg py-2 px-4 text-white" %>
-</div>
-
-<div class="rounded-lg border border-gray-200 dark:border-neutral-700 dark:bg-neutral-900 group p-4">
-  <div class="p-4">
-    <%= render "form", project: @project %>
-  </div>
-</div>
 

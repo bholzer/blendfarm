@@ -1,17 +1,16 @@
-<p style="color: green"><%= notice %></p>
-<p style="color: red"><%= alert %></p>
-
 <% content_for :title, "Projects" %>
-
-<div class="flex mb-10">
-  <span class="text-4xl font-extrabold block grow dark:text-white">Projects</span>
-  <%= link_to "New Project", new_project_path, class: "content-center bg-blue-600 hover:bg-blue-700 rounded-lg py-2 px-4 text-white" %>
-</div>
+<% content_for :page_links do %>
+  <%= render "shared/button_links", buttons: [
+    { text: "New Project", path: new_project_path }
+  ] %>
+<% end %>
 
 <div id="projects" class="flex flex-col">
   <% @projects.each do |project| %>
-    <div class="py-5">
-      <%= render partial: "projects/card", locals: {project: project} %>
+    <div class="mb-5">
+      <%= render "shared/card" do %>
+        <%= render project %>
+      <% end %>
     </div>
   <% end %>
 </div>

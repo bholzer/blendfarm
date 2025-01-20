@@ -1,36 +1,37 @@
-<div class="rounded-xl w-full sm:max-w-lg border bg-white border-gray-200 dark:border-neutral-700 dark:bg-neutral-900 group p-6">
-  <h1 class="text-2xl font-bold text-center text-gray-800 dark:text-white">Sign In</h1>
-  
-  <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: {class: "space-y-4"}) do |f| %>
-    <p class="text-yellow-500 text-center mt-2"><%= notice %></p>
-    <p class="text-red-500 text-center mt-2"><%= alert %></p>
-    <div>
-      <%= f.label :email, class: "mb-1 block text-sm font-bold dark:text-white" %>
-      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "w-full block py-3 px-4 text-sm rounded-lg border focus:border-blue-500 focus:ring-blue-500 dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500 dark:focus:ring-neutral-600" %>
-    </div>
+<div class="sm:max-w-lg w-full">
+  <%= render "shared/card" do %>
+    <h1 class="text-2xl font-bold text-center text-gray-800 dark:text-white">Sign In</h1>
 
-    <div>
-      <%= f.label :password, class: "mb-1 block text-sm font-bold dark:text-white" %>
-      <%= f.password_field :password, autocomplete: "current-password", class: "w-full block py-3 px-4 text-sm rounded-lg border focus:border-blue-500 focus:ring-blue-500 dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500 dark:focus:ring-neutral-600" %>
-    </div>
-
-
-    <div class="flex items-center justify-between">
-      <div class="flex">
-        <div class="flex">
-          <%= f.check_box :remember_me, class: "shrink-0 mt-0.5 rounded dark:bg-neutral-800 dark:border-neutral-700 dark:checked:bg-blue-500 dark:checked:border-blue-500 dark:focus:ring-offset-gray-800" %>
-        </div>
-        <%= f.label :remember_me, class: "text-sm ms-3 dark:text-white" %>
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: {class: "space-y-4"}) do |f| %>
+      <p class="text-yellow-500 text-center mt-2"><%= notice %></p>
+      <p class="text-red-500 text-center mt-2"><%= alert %></p>
+      <div>
+        <%= f.label :email, class: "mb-1 block text-sm font-bold dark:text-white" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "w-full block py-3 px-4 text-sm rounded-lg border focus:border-blue-500 focus:ring-blue-500 dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500 dark:focus:ring-neutral-600" %>
       </div>
-      <%= link_to "Forgot password?", new_password_path(resource_name), class: "text-sm font-medium text-blue-600 dark:text-blue-500 hover:underline" %>
-    </div>
 
-    <div>
-      <%= f.submit "Log in", class: "w-full bg-blue-600 hover:bg-blue-700 rounded-lg py-2 px-4 text-white" %>
-    </div>
+      <div>
+        <%= f.label :password, class: "mb-1 block text-sm font-bold dark:text-white" %>
+        <%= f.password_field :password, autocomplete: "current-password", class: "w-full block py-3 px-4 text-sm rounded-lg border focus:border-blue-500 focus:ring-blue-500 dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500 dark:focus:ring-neutral-600" %>
+      </div>
 
-    <p class="text-sm font-light text-center text-gray-500 dark:text-gray-400">
-      Don't have an account yet? <%= link_to "Sign up", new_registration_path(resource_name), class: "font-medium text-blue-600 dark:text-blue-500 hover:underline" %>
-    </p>
+      <div class="flex items-center justify-between">
+        <div class="flex">
+          <div class="flex">
+            <%= f.check_box :remember_me, class: "shrink-0 mt-0.5 rounded dark:bg-neutral-800 dark:border-neutral-700 dark:checked:bg-blue-500 dark:checked:border-blue-500 dark:focus:ring-offset-gray-800" %>
+          </div>
+          <%= f.label :remember_me, class: "text-sm ms-3 dark:text-white" %>
+        </div>
+        <%= link_to "Forgot password?", new_password_path(resource_name), class: "text-sm font-medium text-blue-600 dark:text-blue-500 hover:underline" %>
+      </div>
+
+      <div>
+        <%= f.submit "Log in", class: "w-full bg-blue-600 hover:bg-blue-700 rounded-lg py-2 px-4 text-white" %>
+      </div>
+
+      <p class="text-sm font-light text-center text-gray-500 dark:text-gray-400">
+        Don't have an account yet? <%= link_to "Sign up", new_registration_path(resource_name), class: "font-medium text-blue-600 dark:text-blue-500 hover:underline" %>
+      </p>
+    <% end %>
   <% end %>
 </div>

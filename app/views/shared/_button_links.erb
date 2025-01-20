@@ -1,0 +1,9 @@
+<div class="flex gap-2">
+  <% buttons.each do |button| %>
+    <%= button_link_to button[:text],
+                       button[:path],
+                       style: button[:style] || :primary,
+                       data: { turbo_method: button[:method] || :get }
+    %>
+  <% end %>
+</div>
