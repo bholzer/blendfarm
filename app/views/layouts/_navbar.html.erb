@@ -1,23 +1,23 @@
-<nav data-controller="nav" class="fixed top-0 flex w-full bg-slate-800 border-b border-slate-300 shadow-md">
+<nav data-controller="nav" class="fixed top-0 flex w-full border-b dark:bg-neutral-700 dark:border-neutral-600 shadow-md">
   <div class="flex w-full items-stretch px-8 h-12">
     <!-- logo/brand -->
     <div class="flex w-full">
       <div class="flex grow">
-        <a href="<%= root_path %>" class="flex px-2 flex-initial items-center text-xl font-semibold text-slate-50">
+        <a href="<%= root_path %>" class="flex px-2 flex-initial items-center text-xl font-semibold dark:text-white">
           <span>Farm</span>
         </a>
       </div>
 
       <!-- nav links -->
       <div class="flex">
-        <ul class="flex grow justify-end text-slate-50 group">
-          <li class="flex group-hover:text-slate-400 hover:!text-slate-50">
+        <ul class="flex grow justify-end dark:text-white group">
+          <li class="flex group-hover:dark:text-neutral-400 hover:!text-white">
             <%= link_to "Projects", projects_path, class: "px-4 flex items-center" %>
           </li>
-          <li class="flex group-hover:text-slate-400 hover:!text-slate-50">
+          <li class="flex group-hover:dark:text-neutral-400 hover:!text-white">
             <%= link_to "Other", projects_path, class: "px-4 flex items-center" %>
           </li>
-          <li class="flex group-hover:text-slate-400 hover:!text-slate-50">
+          <li class="flex group-hover:dark:text-neutral-400 hover:!text-white">
             <%= button_to "Log Out", destroy_user_session_path, method: :delete, class: "px-4 flex items-center content-center", form_class: "flex" %>
           </li>
         </ul>

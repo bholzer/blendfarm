@@ -28,21 +28,23 @@
         <li data-password-validation-target="lengthValidation">
           <em class="text-sm">At least <%= @minimum_password_length %> characters</em>
         </li>
-        <li data-password-validation-target="letterValidation">
-          <em class="text-sm">At least one letter</em>
-        </li>
-        <li data-password-validation-target="numberValidation">
-          <em class="text-sm">At least one number</em>
-        </li>
-        <li data-password-validation-target="specialCharValidation">
-          <em class="text-sm">At least one special character <code>*.!@#$%^&(){}[]:;<>,.?/~_+-=|\</code></em>
-        </li>
       </ul>
     </div>
 
     <div>
       <%= f.label :password_confirmation, class: "mb-1 block text-sm font-bold dark:text-white" %>
-      <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "w-full block py-3 px-4 text-sm rounded-lg border focus:border-blue-500 focus:ring-blue-500 dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500 dark:focus:ring-neutral-600" %>
+      <%= f.password_field :password_confirmation, autocomplete: "new-password",
+          data: {
+            "password-validation-target": "passwordConfirmation",
+            action: "input->password-validation#validatePasswordConfirmation",
+          },
+          placeholder: "",
+          class: "peer w-full block py-3 px-4 text-sm rounded-lg border focus:border-blue-500 focus:ring-blue-500 dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500 dark:focus:ring-neutral-600" %>
+      <ul class="list-disc list-inside mt-2 dark:text-neutral-300 peer-focus:block peer-placeholder-shown:hidden">
+        <li data-password-validation-target="confirmationValidation">
+          <em class="text-sm">Confirmation must match password</em>
+        </li>
+      </ul>
     </div>
 
     <div>

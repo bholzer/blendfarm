@@ -13,18 +13,18 @@
     <% end %>
 
     <div>
-      <%= form.label :name, class: "text-md font-bold" do %>
+      <%= form.label :name, class: "text-md font-bold dark:text-white" do %>
         Name<span class="text-red-500">*</span>
       <% end %>
-      <%= form.text_field :name, class: "w-full mt-2 block py-1.5 px-3 rounded-md bg-white outline-1 focus:outline-2" %>
+      <%= form.text_field :name, class: "w-full mt-2 block py-1.5 px-3 rounded-md bg-white focus:border-blue-500 focus:ring-blue-500 dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500 dark:focus:ring-neutral-600" %>
     </div>
     <div class="mt-2">
-      <%= form.label :description, class: "block text-md font-bold"  %>
-      <%= form.text_area :description, class: "w-full mt-2 block py-1.5 px-3 rounded-md bg-white outline-1 focus:outline-2" %>
+      <%= form.label :description, class: "text-md font-bold dark:text-white"  %>
+      <%= form.text_area :description, class: "w-full mt-2 block py-1.5 px-3 rounded-md bg-white focus:border-blue-500 focus:ring-blue-500 dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500 dark:focus:ring-neutral-600" %>
     </div>
 
     <div>
-      <%= form.label :assets %>
+      <%= form.label :assets, class: "text-md font-bold dark:text-white" %>
       <% project.assets.each do |asset| %>
         <%= form.hidden_field :assets, multiple: true, value: asset.signed_id %>
       <% end %> 
@@ -32,7 +32,7 @@
       <%= form.file_field :assets, multiple: true, direct_upload: true %>
     </div>
     <div class="mt-2">
-      <%= form.submit class: "bg-slate-800 rounded py-2 px-4 text-slate-200 hover:bg-slate-950" %>
+      <%= form.submit class: "bg-blue-600 hover:bg-blue-700 rounded-lg py-2 px-4 text-white" %>
     </div>
   </div>
 <% end %>

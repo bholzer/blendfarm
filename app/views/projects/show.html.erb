@@ -3,13 +3,13 @@
 <% content_for :title, @project.name %>
 
 <div class="flex mb-10">
-  <span class="text-4xl font-extrabold block grow"><%= @project.name %></span>
-  <%= link_to "Back to projects", projects_path, class: "content-center bg-slate-800 rounded px-4 py-2 text-slate-200 hover:bg-slate-950" %>
+  <span class="text-4xl font-extrabold block grow dark:text-white"><%= @project.name %></span>
+  <%= link_to "Back to projects", projects_path, class: "content-center bg-blue-600 hover:bg-blue-700 rounded-lg py-2 px-4 text-white" %>
 </div>
 
-<div class="rounded-lg border-2 border-gray-200 overflow-hidden group p-4 divide-y">
+<div class="rounded-lg border border-gray-200 dark:border-neutral-700 dark:bg-neutral-900 group p-4 divide-y">
   <div class="mb-2">
-    <p>
+    <p class="dark:text-white">
       <% if @project.description.present? %>
         <strong>Description:</strong>
         <%= @project.description %>
@@ -23,7 +23,7 @@
     <% end %>
     <div>
       <%= form_with model: @project do |form| %>
-        <%= form.label :assets %>
+        <%= form.label :assets, class: "text-md font-bold dark:text-white" %>
         <% @project.assets.each do |asset| %>
           <%= form.hidden_field :assets, multiple: true, value: asset.signed_id %>
         <% end %> 
@@ -34,7 +34,7 @@
     </div>
   </div>
   <div class="flex gap-2 pt-4 items-center">
-    <%= link_to "Edit project", edit_project_path(@project), class: "content-center bg-slate-800 rounded px-4 py-2 text-slate-200 hover:bg-slate-950" %>
-    <%= button_to "Destroy project", @project, method: :delete, class: "content-center bg-red-600 rounded px-4 py-2 text-slate-200 hover:bg-slate-950" %>
+    <%= link_to "Edit project", edit_project_path(@project), class: "content-center bg-blue-600 hover:bg-blue-700 rounded-lg py-2 px-4 text-white" %>
+    <%= button_to "Destroy project", @project, method: :delete, class: "content-center bg-red-600 rounded-lg px-4 py-2 text-slate-200 hover:bg-red-700" %>
   </div>
 </div>
