@@ -1,29 +1,56 @@
-<h2>Sign up</h2>
+<div class="rounded-xl w-full sm:max-w-lg border bg-white border-gray-200 dark:border-neutral-700 dark:bg-neutral-900 group p-6">
+  <h1 class="text-2xl font-bold text-center text-gray-800 dark:text-white">Sign Up</h1>
 
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
+  <%= form_for(resource, as: resource_name, url: registration_path(resource_name),
+      data: {
+        controller: "password-validation",
+        password_validation_minimum_length_value: @minimum_password_length,
+      },
+      html: {class: "space-y-4"}) do |f| %>
+    <p class="text-yellow-500 text-center mt-2"><%= notice %></p>
+    <p class="text-red-500 text-center mt-2"><%= alert %></p>
+    <%= render "devise/shared/error_messages", resource: resource %>
+    <div>
+      <%= f.label :email, class: "mb-1 block text-sm font-bold dark:text-white" %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "w-full block py-3 px-4 text-sm rounded-lg border focus:border-blue-500 focus:ring-blue-500 dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500 dark:focus:ring-neutral-600" %>
+    </div>
 
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
-  </div>
+    <div>
+      <%= f.label :password, class: "mb-1 block text-sm font-bold dark:text-white" %>
+      <%= f.password_field :password, autocomplete: "new-password",
+          data: {
+            "password-validation-target": "password",
+            action: "input->password-validation#validatePassword",
+          },
+          placeholder: "",
+          class: "peer w-full block py-3 px-4 text-sm rounded-lg border focus:border-blue-500 focus:ring-blue-500 dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500 dark:focus:ring-neutral-600" %>
+      <ul class="list-disc list-inside mt-2 dark:text-neutral-300 peer-focus:block peer-placeholder-shown:hidden">
+        <li data-password-validation-target="lengthValidation">
+          <em class="text-sm">At least <%= @minimum_password_length %> characters</em>
+        </li>
+        <li data-password-validation-target="letterValidation">
+          <em class="text-sm">At least one letter</em>
+        </li>
+        <li data-password-validation-target="numberValidation">
+          <em class="text-sm">At least one number</em>
+        </li>
+        <li data-password-validation-target="specialCharValidation">
+          <em class="text-sm">At least one special character <code>*.!@#$%^&(){}[]:;<>,.?/~_+-=|\</code></em>
+        </li>
+      </ul>
+    </div>
 
-  <div class="field">
-    <%= f.label :password %>
-    <% if @minimum_password_length %>
-    <em>(<%= @minimum_password_length %> characters minimum)</em>
-    <% end %><br />
-    <%= f.password_field :password, autocomplete: "new-password" %>
-  </div>
+    <div>
+      <%= f.label :password_confirmation, class: "mb-1 block text-sm font-bold dark:text-white" %>
+      <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "w-full block py-3 px-4 text-sm rounded-lg border focus:border-blue-500 focus:ring-blue-500 dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500 dark:focus:ring-neutral-600" %>
+    </div>
 
-  <div class="field">
-    <%= f.label :password_confirmation %><br />
-    <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
-  </div>
+    <div>
+      <%= f.submit "Sign Up", class: "w-full bg-blue-600 hover:bg-blue-700 rounded-lg py-2 px-4 text-white" %>
+    </div>
 
-  <div class="actions">
-    <%= f.submit "Sign up" %>
-  </div>
-<% end %>
-
-<%= render "devise/shared/links" %>
+    <p class="text-sm font-light text-center text-gray-500 dark:text-gray-400">
+      Already have an account? <%= link_to "Sign in", new_session_path(resource_name), class: "font-medium text-blue-600 dark:text-blue-500 hover:underline" %>
+    </p>
+  <% end %>
+</div>
