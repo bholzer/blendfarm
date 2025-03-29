@@ -10,6 +10,11 @@ gem "stimulus-rails"
 gem "jbuilder"
 gem "devise", "~> 4.9"
 
+# AWS SDK
+gem "aws-sdk-s3", "~> 1.182"
+gem "aws-sdk-batch", "~> 1.112"
+gem "aws-sdk-efs", "~> 1.92"
+
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
 
@@ -33,6 +38,7 @@ group :development, :test do
   gem "rspec-rails", "~> 7.0.0"
   gem "factory_bot_rails", "~> 6.4"
   gem "faker", "~> 3.5"
+  gem "dotenv", "~> 3.1"
 end
 
 group :development do
@@ -45,5 +51,4 @@ group :test do
 end
 
 gem "view_component", "~> 3.21"
-
 gem "tailwindcss-rails", "~> 3.1"
