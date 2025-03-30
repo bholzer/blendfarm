@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_30_012330) do
+ActiveRecord::Schema[8.0].define(version: 2025_01_06_022103) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -37,21 +37,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_30_012330) do
     t.bigint "blob_id", null: false
     t.string "variation_digest", null: false
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
-  end
-
-  create_table "compute_environments", force: :cascade do |t|
-    t.string "name", null: false
-    t.string "compute_type", default: "EC2", null: false
-    t.string "state", default: "ENABLED", null: false
-    t.integer "maxv_cpus", default: 4, null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.string "allocation_strategy"
-    t.integer "minv_cpus"
-    t.text "instance_types"
-    t.index ["compute_type"], name: "index_compute_environments_on_compute_type"
-    t.index ["name"], name: "index_compute_environments_on_name"
-    t.index ["state"], name: "index_compute_environments_on_state"
   end
 
   create_table "projects", force: :cascade do |t|
