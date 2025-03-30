@@ -16,8 +16,4 @@ class Ec2Compute < ApplicationRecord
     spot_capacity_optimized: "SPOT_CAPACITY_OPTIMIZED",
     spot_price_capacity_optimized: "SPOT_PRICE_CAPACITY_OPTIMIZED"
   }
-
-  def api_type
-    "EC2"
-  end
 end

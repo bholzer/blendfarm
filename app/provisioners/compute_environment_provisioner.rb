@@ -9,7 +9,9 @@ class ComputeEnvironmentProvisioner
   def provision
     Rails.logger.info("Provisioning AWS Batch Compute Environment: #{@model.name}")
 
-    response = @client.create_compute_environment(build_creation_params)
+    response = @client.create_compute_environment(
+      Aws::ComputeEnvironmentSerializer.new(@model).create_params
+    )
 
     if response.successful?
       @model.update!(
@@ -33,7 +35,9 @@ class ComputeEnvironmentProvisioner
 
     Rails.logger.info("Updating AWS Batch Compute Environment: #{@model.arn}")
 
-    response = @client.update_compute_environment(build_update_params)
+    response = @client.update_compute_environment(
+      Aws::ComputeEnvironmentSerializer.new(@model).update_params
+    )
 
     if response.successful?
       Rails.logger.info("Successfully updated compute environment")
@@ -57,6 +61,9 @@ class ComputeEnvironmentProvisioner
       compute_environment: @model.arn,
       state: ComputeEnvironment.states[new_state]
     )
+
+    # Wait for the environment to be fully disabled before deletion
+    wait_for_compute_environment_status("VALID")
 
     # Then delete it
     response = @client.delete_compute_environment(compute_environment: @model.arn)
@@ -120,36 +127,6 @@ class ComputeEnvironmentProvisioner
 
   private
 
-  def build_creation_params
-    {
-      type: @model.api_type,
-      compute_environment_name: @model.name,
-      state: @model.state,
-      compute_resources: build_compute_resources
-    }.compact
-  end
-
-  def build_update_params
-    {
-      compute_environment: @model.arn,
-      state: @model.state,
-      compute_resources: build_compute_resources
-    }.compact
-  end
-
-  def build_compute_resources
-    {
-      type: @model.compute.api_type,
-      allocation_strategy: @model.compute.allocation_strategy,
-      minv_cpus: @model.compute.minv_cpus,
-      maxv_cpus: @model.compute.maxv_cpus,
-      subnets: ENV["AWS_BATCH_SUBNETS"].split(","),
-      instance_role: ENV["AWS_BATCH_INSTANCE_ROLE"],
-      security_group_ids: ENV["AWS_BATCH_SECURITY_GROUP_IDS"].split(","),
-      instance_types: @model.compute.instance_types
-    }.compact
-  end
-
   def handle_error(message, exception = nil)
     Rails.logger.error(message)
     Rails.logger.error(exception.backtrace.join("\n")) if exception
@@ -160,5 +137,34 @@ class ComputeEnvironmentProvisioner
     )
 
     raise ProvisioningError, message
+  end
+
+  def wait_for_compute_environment_status(target_status, max_attempts = 30, delay = 3)
+    Rails.logger.info("Waiting for compute environment to reach status: #{target_status}")
+
+    attempts = 0
+    loop do
+      response = @client.describe_compute_environments(compute_environments: [ @model.arn ])
+
+      if response.compute_environments.empty?
+        raise "Compute environment not found: #{@model.arn}"
+      end
+
+      env = response.compute_environments.first
+      current_status = env.status
+
+      Rails.logger.info("Current compute environment status: #{current_status}")
+
+      break if current_status == target_status
+
+      attempts += 1
+      if attempts >= max_attempts
+        raise "Timed out waiting for compute environment to reach status: #{target_status}"
+      end
+
+      sleep(delay)
+    end
+
+    Rails.logger.info("Compute environment reached status: #{target_status}")
   end
 end
