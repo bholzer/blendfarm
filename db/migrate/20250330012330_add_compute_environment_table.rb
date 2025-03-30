@@ -3,7 +3,7 @@ class AddComputeEnvironmentTable < ActiveRecord::Migration[8.0]
     create_table :compute_environments do |t|
       t.string :name, null: false
       t.string :state, null: false, default: "ENABLED"
-      t.references :compute, polymorphic: true, null: false, index: true
+      t.references :platform, polymorphic: true, null: false, index: true
       t.timestamps
 
       # Add indexes for commonly queried fields
@@ -11,7 +11,7 @@ class AddComputeEnvironmentTable < ActiveRecord::Migration[8.0]
       t.index :state
     end
 
-    create_table :ec2_computes do |t|
+    create_table :ec2_platforms do |t|
       t.string :allocation_strategy, null: false, default: "BEST_FIT"
       t.integer :minv_cpus, null: false, default: 0
       t.integer :maxv_cpus, null: false, default: 4
@@ -19,7 +19,7 @@ class AddComputeEnvironmentTable < ActiveRecord::Migration[8.0]
       t.timestamps
     end
 
-    create_table :fargate_computes do |t|
+    create_table :fargate_platforms do |t|
       t.integer :maxv_cpus, null: false, default: 4
       t.timestamps
     end

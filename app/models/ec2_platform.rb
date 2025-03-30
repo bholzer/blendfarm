@@ -1,5 +1,5 @@
-class Ec2Compute < ApplicationRecord
-  include ComputeType
+class Ec2Platform < ApplicationRecord
+  include ComputePlatform
 
   validates :allocation_strategy, presence: true
   validates :minv_cpus, presence: true

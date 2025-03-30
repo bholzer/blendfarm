@@ -22,12 +22,12 @@ FOREIGN KEY ("user_id")
   REFERENCES "users" ("id")
 );
 CREATE INDEX "index_projects_on_user_id" ON "projects" ("user_id") /*application='BlenderRenderFarm'*/;
-CREATE TABLE IF NOT EXISTS "compute_environments" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar NOT NULL, "state" varchar DEFAULT 'ENABLED' NOT NULL, "compute_type" varchar NOT NULL, "compute_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, "arn" varchar /*application='BlenderRenderFarm'*/, "provisioning_status" varchar /*application='BlenderRenderFarm'*/, "provisioning_status_reason" varchar /*application='BlenderRenderFarm'*/);
-CREATE INDEX "index_compute_environments_on_compute" ON "compute_environments" ("compute_type", "compute_id") /*application='BlenderRenderFarm'*/;
+CREATE TABLE IF NOT EXISTS "compute_environments" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar NOT NULL, "state" varchar DEFAULT 'ENABLED' NOT NULL, "platform_type" varchar NOT NULL, "platform_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, "arn" varchar /*application='BlenderRenderFarm'*/, "provisioning_status" varchar /*application='BlenderRenderFarm'*/, "provisioning_status_reason" varchar /*application='BlenderRenderFarm'*/);
+CREATE INDEX "index_compute_environments_on_platform" ON "compute_environments" ("platform_type", "platform_id") /*application='BlenderRenderFarm'*/;
 CREATE INDEX "index_compute_environments_on_name" ON "compute_environments" ("name") /*application='BlenderRenderFarm'*/;
 CREATE INDEX "index_compute_environments_on_state" ON "compute_environments" ("state") /*application='BlenderRenderFarm'*/;
-CREATE TABLE IF NOT EXISTS "ec2_computes" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "allocation_strategy" varchar DEFAULT 'BEST_FIT' NOT NULL, "minv_cpus" integer DEFAULT 0 NOT NULL, "maxv_cpus" integer DEFAULT 4 NOT NULL, "instance_types" text DEFAULT '[]' NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL);
-CREATE TABLE IF NOT EXISTS "fargate_computes" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "maxv_cpus" integer DEFAULT 4 NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL);
+CREATE TABLE IF NOT EXISTS "ec2_platforms" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "allocation_strategy" varchar DEFAULT 'BEST_FIT' NOT NULL, "minv_cpus" integer DEFAULT 0 NOT NULL, "maxv_cpus" integer DEFAULT 4 NOT NULL, "instance_types" text DEFAULT '[]' NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL);
+CREATE TABLE IF NOT EXISTS "fargate_platforms" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "maxv_cpus" integer DEFAULT 4 NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL);
 INSERT INTO "schema_migrations" (version) VALUES
 ('20250330050159'),
 ('20250330012330'),

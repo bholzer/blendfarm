@@ -9,6 +9,6 @@ class ComputeEnvironment < ApplicationRecord
     disabled: "DISABLED"
   }
 
-  delegated_type :compute, types: %w[Ec2Compute FargateCompute], dependent: :destroy
-  accepts_nested_attributes_for :compute
+  delegated_type :platform, types: %w[Ec2Platform FargatePlatform], dependent: :destroy
+  accepts_nested_attributes_for :platform
 end

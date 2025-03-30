@@ -1,9 +1,9 @@
 module Aws
   class ComputeEnvironmentSerializer
-    attr_reader :compute_environment, :compute
+    attr_reader :compute_environment, :platform
     def initialize(compute_environment)
       @compute_environment = compute_environment
-      @compute = compute_environment.compute
+      @platform = compute_environment.platform
     end
 
     def create_params
@@ -27,10 +27,10 @@ module Aws
 
     def compute_resources_params
       resource_params = case compute
-      when Ec2Compute
-        ec2_compute_resources_params
-      when FargateCompute
-        fargate_compute_resources_params
+      when Ec2Platform
+        ec2_platform_params
+      when FargatePlatform
+        fargate_platform_params
       end
 
       common_compute_resources_params.merge(resource_params)
@@ -44,17 +44,17 @@ module Aws
       }.compact
     end
 
-    def ec2_compute_resources_params
+    def ec2_platform_params
       {
         type: "EC2",
-        allocation_strategy: compute.allocation_strategy,
-        minv_cpus: compute.minv_cpus,
-        maxv_cpus: compute.maxv_cpus,
-        instance_types: compute.instance_types
+        allocation_strategy: platform.allocation_strategy,
+        minv_cpus: platform.minv_cpus,
+        maxv_cpus: platform.maxv_cpus,
+        instance_types: platform.instance_types
       }
     end
 
-    def fargate_compute_resources_params
+    def fargate_platform_params
       { type: "FARGATE" }
     end
   end
