@@ -28,7 +28,22 @@ CREATE INDEX "index_compute_environments_on_name" ON "compute_environments" ("na
 CREATE INDEX "index_compute_environments_on_state" ON "compute_environments" ("state") /*application='BlenderRenderFarm'*/;
 CREATE TABLE IF NOT EXISTS "ec2_platforms" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "allocation_strategy" varchar DEFAULT 'BEST_FIT' NOT NULL, "minv_cpus" integer DEFAULT 0 NOT NULL, "maxv_cpus" integer DEFAULT 4 NOT NULL, "instance_types" text DEFAULT '[]' NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL);
 CREATE TABLE IF NOT EXISTS "fargate_platforms" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "maxv_cpus" integer DEFAULT 4 NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL);
+CREATE TABLE IF NOT EXISTS "job_definitions" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar NOT NULL, "image" varchar DEFAULT 'ubuntu:latest' NOT NULL, "command" varchar NOT NULL, "environment" varchar DEFAULT '{}' NOT NULL, "required_memory" integer DEFAULT 1024 NOT NULL, "required_cpus" integer DEFAULT 1 NOT NULL, "required_gpus" integer, "arn" varchar, "revision" integer, "status" varchar, "status_reason" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL);
+CREATE TABLE IF NOT EXISTS "job_queues" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar NOT NULL, "priority" integer DEFAULT 1 NOT NULL, "state" varchar DEFAULT 'ENABLED' NOT NULL, "arn" varchar, "status" varchar, "status_reason" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL);
+CREATE TABLE IF NOT EXISTS "compute_environment_job_queues" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "compute_environment_id" integer NOT NULL, "job_queue_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, "order" integer DEFAULT 1 /*application='BlenderRenderFarm'*/, CONSTRAINT "fk_rails_dee8e98095"
+FOREIGN KEY ("compute_environment_id")
+  REFERENCES "compute_environments" ("id")
+, CONSTRAINT "fk_rails_02cb2cdea8"
+FOREIGN KEY ("job_queue_id")
+  REFERENCES "job_queues" ("id")
+);
+CREATE INDEX "index_compute_environment_job_queues_on_compute_environment_id" ON "compute_environment_job_queues" ("compute_environment_id") /*application='BlenderRenderFarm'*/;
+CREATE INDEX "index_compute_environment_job_queues_on_job_queue_id" ON "compute_environment_job_queues" ("job_queue_id") /*application='BlenderRenderFarm'*/;
+CREATE UNIQUE INDEX "index_compute_env_job_queues" ON "compute_environment_job_queues" ("compute_environment_id", "job_queue_id") /*application='BlenderRenderFarm'*/;
 INSERT INTO "schema_migrations" (version) VALUES
+('20250331030952'),
+('20250331023938'),
+('20250330225518'),
 ('20250330050159'),
 ('20250330012330'),
 ('20250106022103'),

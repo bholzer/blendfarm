@@ -26,7 +26,7 @@ module Aws
     private
 
     def compute_resources_params
-      resource_params = case compute
+      resource_params = case platform
       when Ec2Platform
         ec2_platform_params
       when FargatePlatform
