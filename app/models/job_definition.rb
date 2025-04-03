@@ -1,5 +1,5 @@
 class JobDefinition < ApplicationRecord
-  include Provisionable
+  include InfrastructureResourceable
   PLATFORM_CAPABILITIES = [ "EC2", "FARGATE" ].freeze
 
   validates :name, presence: true

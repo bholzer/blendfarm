@@ -1,6 +1,5 @@
 class JobQueue < ApplicationRecord
-  include Provisionable
-
+  include InfrastructureResourceable
   validates :name, presence: true
   validates :priority, presence: true, numericality: { greater_than_or_equal_to: 0 }
   validates :state, presence: true

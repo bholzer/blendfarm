@@ -1,6 +1,5 @@
 class ComputeEnvironment < ApplicationRecord
-  include Provisionable
-
+  include InfrastructureResourceable
   validates :name, presence: true
   validates :state, presence: true
 
