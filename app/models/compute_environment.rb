@@ -13,4 +13,15 @@ class ComputeEnvironment < ApplicationRecord
 
   has_many :compute_environment_job_queues, dependent: :destroy
   has_many :job_queues, through: :compute_environment_job_queues
+
+  before_destroy :ensure_no_job_queues
+
+  private
+
+  def ensure_no_job_queues
+    return if job_queues.empty?
+
+    errors.add(:base, "Can not delete compute environment with existing job queues")
+    throw(:abort)
+  end
 end
