@@ -1,0 +1,14 @@
+<tr class="border-b border-neutral-200 dark:border-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-700">
+  <th scope="row" class="px-6 py-4 font-bold whitespace-nowrap"><%= compute_environment.name %></th>
+  <td class="px-6 py-4"><%= compute_environment_platform_name(compute_environment) %></td>
+  <td class="px-6 py-4 flex items-center">
+    <%= dot(size: :medium, classes: "me-2", color: compute_environment_state_color(compute_environment)) %><%= compute_environment.state.titleize %>
+  </td>
+  <td class="px-6 py-4"><%= compute_environment.platform.try(:allocation_strategy).try(:titleize) || "-" %></td>
+  <td class="px-6 py-4"><%= compute_environment.platform.try(:minv_cpus) || "-" %></td>
+  <td class="px-6 py-4"><%= compute_environment.platform.try(:maxv_cpus) %></td>
+  <td class="px-6 py-4"><%= compute_environment.created_at.strftime("%Y-%m-%d %H:%M:%S") %></td>
+  <td class="px-6 py-4">
+    <%= link_to "View", compute_environment_path(compute_environment), class: "text-blue-500 hover:text-blue-600 hover:underline" %>
+  </td>
+</tr>

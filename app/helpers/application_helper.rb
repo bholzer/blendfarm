@@ -33,4 +33,28 @@ module ApplicationHelper
     classes = [ base_classes, variant_classes ].compact.join(" ")
     content_tag(:span, content.titleize, class: classes)
   end
+
+  def dot(color: :green, size: :small, classes: "")
+    base_classes = "rounded-full"
+    size_classes = {
+      small: "w-2 h-2",
+      medium: "w-3 h-3",
+      large: "w-4 h-4"
+    }
+
+    color_classes = {
+      green: "bg-green-500",
+      red: "bg-red-500",
+      yellow: "bg-yellow-500",
+      blue: "bg-blue-500",
+      purple: "bg-purple-500",
+      orange: "bg-orange-500",
+      pink: "bg-pink-500"
+    }
+
+    size_class = size_classes.fetch(size, size_classes[:small])
+    color_class = color_classes.fetch(color, color_classes[:green])
+
+    content_tag(:div, "", class: [ base_classes, size_class, color_class, classes ].compact.join(" "))
+  end
 end

@@ -1,29 +1,15 @@
-<div id="ec2-environments-table" class="rounded-lg overflow-x-auto">
-  <table class="w-full dark:text-white text-left">
-    <thead class="dark:bg-neutral-600 uppercase text-sm">
+<div id="compute-environments-table" class="overflow-x-auto">
+  <table class="w-full bg-neutral-100 dark:bg-neutral-800 dark:text-white text-left">
+    <thead class="dark:bg-neutral-600 bg-neutral-200 uppercase text-sm">
       <tr>
-        <th scope="col" class="px-6 py-3">Name</th>
-        <th scope="col" class="px-6 py-3">Status</th>
-        <th scope="col" class="px-6 py-3">Allocation Strategy</th>
-        <th scope="col" class="px-6 py-3">Min vCPUs</th>
-        <th scope="col" class="px-6 py-3">Max vCPUs</th>
-        <th scope="col" class="px-6 py-3">Created At</th>
-        <th scope="col" class="px-6 py-3">Actions</th>
+        <% compute_environment_table_headers.each do |header| %>
+          <th scope="col" class="px-6 py-5"><%= header %></th>
+        <% end %>
       </tr>
     </thead>
     <tbody>
       <% compute_environments.each do |compute_environment| %>
-        <tr class="border-b border-neutral-200 dark:border-neutral-700">
-          <th scope="row" class="px-6 py-4 font-bold whitespace-nowrap"><%= compute_environment.name %></th>
-          <td class="px-6 py-4"><%= compute_environment.state.titleize %></td>
-          <td class="px-6 py-4"><%= compute_environment.platform.try(:allocation_strategy).try(:titleize) %></td>
-          <td class="px-6 py-4"><%= compute_environment.platform.try(:minv_cpus) %></td>
-          <td class="px-6 py-4"><%= compute_environment.platform.try(:maxv_cpus) %></td>
-          <td class="px-6 py-4"><%= compute_environment.created_at.strftime("%Y-%m-%d %H:%M:%S") %></td>
-          <td class="px-6 py-4">
-            <%= link_to "View", compute_environment_path(compute_environment), class: "" %>
-          </td>
-        </tr>
+        <%= render "table_row", compute_environment: compute_environment %>
       <% end %>
     </tbody>
   </table>
