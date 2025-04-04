@@ -5,13 +5,5 @@
   ] %>
 <% end %>
 
-<div id="compute-environments" class="flex flex-col">
-  <% @compute_environments.each do |compute_environment| %>
-    <div class="mb-5">
-      <%= render "shared/card" do %>
-        <%= render compute_environment %>
-      <% end %>
-    </div>
-  <% end %>
-</div>
+<%= render "table", compute_environments: @compute_environments %>
 
