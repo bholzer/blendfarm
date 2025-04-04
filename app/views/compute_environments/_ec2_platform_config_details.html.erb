@@ -1,0 +1,4 @@
+<p class="dark:text-white"><strong>Allocation Strategy:</strong> <%= compute_environment.platform.allocation_strategy.titleize %></p>
+<p class="dark:text-white"><strong>Min vCPUs:</strong> <%= compute_environment.platform.minv_cpus %></p>
+<p class="dark:text-white"><strong>Max vCPUs:</strong> <%= compute_environment.platform.maxv_cpus %></p>
+<p class="dark:text-white"><strong>Instance Types:</strong> <%= compute_environment.platform.instance_types.sort.join(", ") %></p>

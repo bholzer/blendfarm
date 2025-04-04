@@ -1,0 +1,4 @@
+<%= form.fields_for :platform, platform do |fargate_form| %>
+  <%= fargate_form.label :maxv_cpus, "Max vCPUs", class: "text-md font-bold dark:text-white" %>
+  <%= fargate_form.number_field :maxv_cpus, class: "w-full mt-2 block py-1.5 px-3 rounded-md bg-white focus:border-blue-500 focus:ring-blue-500 dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500 dark:focus:ring-neutral-600" %>
+<% end %>

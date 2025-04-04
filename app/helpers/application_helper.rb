@@ -17,4 +17,20 @@ module ApplicationHelper
 
     link_to(name, url, options)
   end
+
+  def badge(content, variant: :indigo)
+    base_classes = "inline-flex items-center rounded-xl px-2 py-1 text-xs font-medium ring-2 ring-inset"
+
+    variants = {
+      indigo: "bg-indigo-100 text-indigo-700 ring-indigo-600 dark:bg-indigo-950 dark:text-indigo-400 dark:ring-indigo-600",
+      green: "bg-green-100 text-green-700 ring-green-600 dark:bg-green-950 dark:text-green-400 dark:ring-green-600",
+      red: "bg-red-100 text-red-700 ring-red-600 dark:bg-red-950 dark:text-red-400 dark:ring-red-600",
+      yellow: "bg-yellow-100 text-yellow-700 ring-yellow-600 dark:bg-yellow-950 dark:text-yellow-400 dark:ring-yellow-600"
+    }
+
+    variant_classes = variants.fetch(variant, variants[:indigo])
+
+    classes = [ base_classes, variant_classes ].compact.join(" ")
+    content_tag(:span, content.titleize, class: classes)
+  end
 end

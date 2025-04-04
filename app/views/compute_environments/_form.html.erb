@@ -1,0 +1,67 @@
+<%= form_with(model: compute_environment) do |form| %>
+  <div class="flex flex-col gap-4" data-controller="element-selector">
+    <% if compute_environment.errors.any? %>
+      <div style="color: red">
+        <h2><%= pluralize(compute_environment.errors.count, "error") %> prohibited this compute environment from being saved:</h2>
+
+        <ul>
+          <% compute_environment.errors.each do |error| %>
+            <li><%= error.full_message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div>
+      <%= form.label :name, class: "text-md font-bold dark:text-white" do %>
+        Name<span class="text-red-500">*</span>
+      <% end %>
+      <%= form.text_field :name, class: "w-full mt-2 block py-1.5 px-3 rounded-md bg-white focus:border-blue-500 focus:ring-blue-500 dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500 dark:focus:ring-neutral-600" %>
+    </div>
+
+    <div class="flex gap-4">
+      <% if compute_environment.new_record? %>
+        <div class="w-1/2">
+          <%= form.label :platform_type, "Platform", class: "text-md font-bold dark:text-white" %>
+          <%= form.select :platform_type,
+                options_for_select(ComputeEnvironment.platform_types.map { |platform_type| [platform_type.underscore.titleize, platform_type] }),
+              {},
+              class: "w-full mt-2 block py-1.5 px-3 rounded-md bg-white focus:border-blue-500 focus:ring-blue-500 dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500 dark:focus:ring-neutral-600",
+              data: {
+                action: "change->element-selector#selectElement",
+                element_selector_target: "elementSelector"
+              } %>
+        </div>
+      <% else %>
+        <div class="w-1/2">
+          <strong>Platform:</strong> <%= compute_environment.platform_type.humanize %>
+        </div>
+      <% end %>
+      <div class="w-1/2">
+        <%= form.label :state, class: "text-md font-bold dark:text-white"  %>
+        <%= form.select :state,
+              options_for_select(ComputeEnvironment.states.keys.map { |state| [state.humanize, state] }),
+              {},
+              class: "w-full mt-2 block py-1.5 px-3 rounded-md bg-white focus:border-blue-500 focus:ring-blue-500 dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500 dark:focus:ring-neutral-600" %>
+      </div>
+    </div>
+
+    <h2 class="mt-6 text-2xl font-bold dark:text-white">Platform Configuration</h3>
+    <div>
+      <%= field_set_tag nil, id: "ec2-fields", data: { element_selector_target: "elementOption", element_selector_match: "Ec2Platform" }, hidden: !compute_environment.platform.is_a?(Ec2Platform) do %>
+        <%= render "ec2_form_fields",
+              form: form,
+              platform: compute_environment.ec2_platform || Ec2Platform.new,
+              allocation_options: options_for_select(Ec2Platform.allocation_strategies.keys.map { |allocation_strategy| [allocation_strategy.humanize, allocation_strategy] }) %>
+      <% end %>
+
+      <%= field_set_tag nil, id: "fargate-fields", data: { element_selector_target: "elementOption", element_selector_match: "FargatePlatform" }, hidden: !compute_environment.platform.is_a?(FargatePlatform) do %>
+        <%= render "fargate_form_fields", form: form, platform: compute_environment.fargate_platform || FargatePlatform.new %>
+      <% end %>
+    </div>
+
+    <div class="mt-2">
+      <%= form.submit class: "bg-blue-600 hover:bg-blue-700 rounded-lg py-2 px-4 text-white" %>
+    </div>
+  </div>
+<% end %>

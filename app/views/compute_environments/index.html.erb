@@ -1,0 +1,17 @@
+<% content_for :title, "Compute Environments" %>
+<% content_for :page_links do %>
+  <%= render "shared/button_links", buttons: [
+    { text: "New Compute Environment", path: new_compute_environment_path }
+  ] %>
+<% end %>
+
+<div id="compute-environments" class="flex flex-col">
+  <% @compute_environments.each do |compute_environment| %>
+    <div class="mb-5">
+      <%= render "shared/card" do %>
+        <%= render compute_environment %>
+      <% end %>
+    </div>
+  <% end %>
+</div>
+

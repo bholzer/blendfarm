@@ -1,0 +1,22 @@
+<% content_for :title, @compute_environment.name %>
+<% content_for :page_links do %>
+  <%= render "shared/button_links", buttons: [
+    { text: "Back to compute environments", path: compute_environments_path }
+  ] %>
+<% end %>
+
+<%= render "shared/card" do %>
+  <div class="divide-y">
+    <div class="mb-2">
+      <div>
+
+      </div>
+    </div>
+    <div class="flex gap-2 pt-4 items-center">
+      <%= render "shared/button_links", buttons: [
+          { text: "Edit", path: edit_compute_environment_path(@compute_environment) },
+          { text: "Delete", path: compute_environment_path(@compute_environment), style: :danger, method: :delete }
+      ] %>
+    </div>
+  </div>
+<% end %>

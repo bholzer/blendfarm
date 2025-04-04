@@ -26,7 +26,8 @@ module Infrastructure
         require_arn
         with_error_handling do
           client.update_compute_environment(compute_environment: model.arn, state: "DISABLED")
-          wait_for_status("DISABLED")
+          wait_for_status("DISABLED", status_method: :state)
+          wait_for_status("VALID", status_method: :status)
           client.delete_compute_environment(compute_environment: model.arn)
           model.update!(arn: nil, state: nil)
         end

@@ -1,0 +1,16 @@
+<%= form.fields_for :platform, platform do |ec2_form| %>
+  <div class="flex gap-4">
+    <div class="w-1/2">
+      <%= ec2_form.label :allocation_strategy, "Allocation Strategy", class: "text-md font-bold dark:text-white" %>
+      <%= ec2_form.select :allocation_strategy, allocation_options, {}, class: "w-full mt-2 block py-1.5 px-3 rounded-md bg-white focus:border-blue-500 focus:ring-blue-500 dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500 dark:focus:ring-neutral-600" %>
+    </div>
+    <div class="w-1/4">
+      <%= ec2_form.label :minv_cpus, "Min vCPUs", class: "text-md font-bold dark:text-white" %>
+      <%= ec2_form.number_field :minv_cpus, class: "w-full mt-2 block py-1.5 px-3 rounded-md bg-white focus:border-blue-500 focus:ring-blue-500 dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500 dark:focus:ring-neutral-600" %>
+    </div>
+    <div class="w-1/4">
+      <%= ec2_form.label :maxv_cpus, "Max vCPUs", class: "text-md font-bold dark:text-white" %>
+      <%= ec2_form.number_field :maxv_cpus, class: "w-full mt-2 block py-1.5 px-3 rounded-md bg-white focus:border-blue-500 focus:ring-blue-500 dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500 dark:focus:ring-neutral-600" %>
+    </div>
+  </div>
+<% end %>
