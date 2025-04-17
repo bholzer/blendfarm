@@ -1,0 +1,26 @@
+<div class="overflow-x-auto">
+  <table class="w-full bg-neutral-100 dark:bg-neutral-800 dark:text-white text-left">
+    <thead class="dark:bg-neutral-600 bg-neutral-200 uppercase text-sm">
+      <tr>
+        <% columns.each do |column| %>
+          <th scope="col" class="px-6 py-5"><%= column.header %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% collection.each do |item| %>
+        <tr class="border-b border-neutral-200 dark:border-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-700">
+          <% columns.each do |column| %>
+            <% cell_value = column.value_for(item) %>
+
+            <%# Dynamically create th or td based on the flag %>
+            <%= content_tag(column.row_header ? :th : :td, cell_value, 
+              scope: (column.row_header ? "row" : nil),
+              class: ["px-6 py-4", ("font-bold whitespace-nowrap" if column.row_header)].compact.join(" ")
+            ) %>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
