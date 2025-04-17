@@ -23,10 +23,6 @@ class TableComponent < ViewComponent::Base
     end
   end
 
-  def self.column(name, **options, &)
-    Column.new(name, **options, &)
-  end
-
   def initialize(collection:, columns:)
     @collection = collection
     @columns = columns

@@ -1,8 +1,8 @@
 <div id="<%= dom_id compute_environment %>">
   <div class="mb-2 flex items-center gap-2">
     <h2 class="inline items-center text-xl font-bold dark:text-white"><%= compute_environment.name %></h2>
-    <%= badge(compute_environment.platform_type) %>
-    <%= badge(compute_environment.state, variant: compute_environment.state == "enabled" ? :green : :red) %>
+    <%= BadgeComponent.new.with_content(compute_environment.platform_type.titleize) %>
+    <%= BadgeComponent.new(scheme: compute_environment.state == "enabled" ? :success : :danger).with_content(compute_environment.state.titleize) %>
   </div>
 
   <div class="flex py-2">

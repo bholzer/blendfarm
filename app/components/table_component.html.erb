@@ -11,10 +11,7 @@
       <% collection.each do |item| %>
         <tr class="border-b border-neutral-200 dark:border-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-700">
           <% columns.each do |column| %>
-            <% cell_value = column.value_for(item) %>
-
-            <%# Dynamically create th or td based on the flag %>
-            <%= content_tag(column.row_header ? :th : :td, cell_value, 
+            <%= content_tag(column.row_header ? :th : :td, column.value_for(item),
               scope: (column.row_header ? "row" : nil),
               class: ["px-6 py-4", ("font-bold whitespace-nowrap" if column.row_header)].compact.join(" ")
             ) %>
