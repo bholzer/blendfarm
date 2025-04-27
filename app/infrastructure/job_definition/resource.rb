@@ -5,38 +5,50 @@ module Infrastructure
         Aws::Batch::Client
       end
 
-      def create
-        with_error_handling do
+      def create(is_update: false)
+        with_lifecycle_error_handling do
+          is_update ? model.infrastructure_updating! : model.infrastructure_provisioning!
           response = client.register_job_definition(serializer.register_params)
-          handle_error("AWS returned unsuccessful response") unless response.successful?
-          model.update!(arn: response.job_definition_arn, revision: response.revision)
+          raise response.error if response.error
+          model.update!(
+            arn: response.job_definition_arn,
+            revision: response.revision,
+            infrastructure_status: :provisioned,
+            infrastructure_status_message: "#{is_update ? "Updated" : "Provisioned"} successfully"
+          )
         end
       end
 
       def delete
         require_arn
-        with_error_handling do
+        with_lifecycle_error_handling do
+          model.infrastructure_deprovisioning!
           response = client.deregister_job_definition(job_definition: model.arn)
-          handle_error("AWS returned unsuccessful response") unless response.successful?
-          model.update!(arn: nil, revision: nil)
+          raise response.error if response.error
+          model.update!(
+            arn: nil,
+            revision: nil,
+            infrastructure_status: :unprovisioned,
+            infrastructure_status_message: "Deleted successfully"
+          )
         end
       end
 
       def update
         require_arn
-        create
+        create(is_update: true)
       end
 
       def fetch
         require_arn
-        with_error_handling do
+        with_generic_error_handling do
           client.describe_job_definitions(job_definitions: [ model.arn ]).job_definitions.first
         end
       end
 
       def sync
         require_arn
-        with_error_handling do
+        with_generic_error_handling do
           jd = fetch
           handle_error("Job definition not found") unless jd.present?
 

@@ -8,10 +8,12 @@ class CreateJobDefinition < ActiveRecord::Migration[8.0]
       t.integer :required_memory, null: false, default: 1024
       t.integer :required_cpus, null: false, default: 1
       t.integer :required_gpus
-      t.string :arn
       t.integer :revision
-      t.string :status
-      t.string :status_reason
+      t.string :arn
+      t.integer :infrastructure_status, null: false, default: 0
+      t.text :infrastructure_status_message
+
+      t.index :infrastructure_status
 
       t.timestamps
     end

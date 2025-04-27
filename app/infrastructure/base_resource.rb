@@ -68,18 +68,42 @@ module Infrastructure
       end
     end
 
-    def with_error_handling
+    def with_lifecycle_error_handling
       yield
     rescue Aws::Errors::ServiceError => e
-      handle_error("AWS error: #{e.message}", e)
+      handle_lifecycle_error("AWS operation failed: #{e.message}", exception: e)
     rescue => e
-      handle_error("Unexpected error: #{e.message}", e)
+      handle_lifecycle_error("Unexpected error during lifecycle operation: #{e.message}", exception: e)
     end
 
-    def handle_error(message, exception = nil)
-      Rails.logger.error(message)
-      Rails.logger.error(exception.backtrace.join("\n")) if exception
+    def with_generic_error_handling
+      yield
+    rescue Aws::Errors::ServiceError => e
+      handle_generic_error("Unexpected AWS error: #{e.message}", exception: e)
+    rescue => e
+      handle_generic_error("Unexpected error: #{e.message}", exception: e)
+    end
+
+    def handle_generic_error(message, exception: nil)
+      log_error(message, exception)
       raise ResourceError, message
+    end
+
+    private
+
+    def handle_lifecycle_error(message, exception: nil)
+      begin
+        model.update_columns(infrastructure_status: :error, infrastructure_status_message: message)
+      rescue => update_error
+        Rails.logger.error("Failed to update model status on lifecycle error: #{update_error.message}")
+      end
+
+      handle_generic_error(message, exception: exception)
+    end
+
+    def log_error(message, exception)
+       Rails.logger.error("Infrastructure Error: #{message} for #{model.class.name} ID #{model.id}")
+       Rails.logger.error(exception.backtrace.join("\n")) if exception && exception.backtrace
     end
   end
 end

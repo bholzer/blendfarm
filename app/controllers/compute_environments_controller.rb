@@ -46,6 +46,27 @@ class ComputeEnvironmentsController < ApplicationController
     end
   end
 
+  def provision
+    @compute_environment.infrastructure_create_later
+
+    respond_to do |format|
+      format.html { redirect_to @compute_environment, notice: "Compute environment was successfully provisioned." }
+      format.json { head :ok }
+    end
+  end
+
+  def provision_update
+  end
+
+  def deprovision
+    @compute_environment.infrastructure_delete_later
+
+    respond_to do |format|
+      format.html { redirect_to @compute_environment, notice: "Compute environment was successfully deprovisioned." }
+      format.json { head :no_content }
+    end
+  end
+
   private
 
   def set_compute_environment

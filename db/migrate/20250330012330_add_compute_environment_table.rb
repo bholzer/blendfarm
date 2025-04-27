@@ -3,12 +3,16 @@ class AddComputeEnvironmentTable < ActiveRecord::Migration[8.0]
     create_table :compute_environments do |t|
       t.string :name, null: false
       t.string :state, null: false, default: "ENABLED"
+      t.string :arn
+      t.integer :infrastructure_status, null: false, default: 0
+      t.text :infrastructure_status_message
       t.references :platform, polymorphic: true, null: false, index: true
       t.timestamps
 
       # Add indexes for commonly queried fields
       t.index :name
       t.index :state
+      t.index :infrastructure_status
     end
 
     create_table :ec2_platforms do |t|
