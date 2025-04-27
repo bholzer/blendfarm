@@ -1,4 +1,5 @@
 class Project < ApplicationRecord
+  include Discard::Model
   belongs_to :user
   has_many_attached :assets
   validates_presence_of :name

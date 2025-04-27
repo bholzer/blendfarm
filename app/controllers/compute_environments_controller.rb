@@ -2,7 +2,7 @@ class ComputeEnvironmentsController < ApplicationController
   before_action :set_compute_environment, only: %i[show edit update destroy]
 
   def index
-    @compute_environments = ComputeEnvironment.order(name: :asc)
+    @compute_environments = ComputeEnvironment.kept.order(name: :asc)
   end
 
   def show
@@ -17,6 +17,7 @@ class ComputeEnvironmentsController < ApplicationController
 
     respond_to do |format|
       if @compute_environment.save
+        @compute_environment.infrastructure_create_later if params[:provision].present?
         format.html { redirect_to @compute_environment, notice: "EC2 compute environment was successfully created." }
         format.json { render :show, status: :created, location: @compute_environment }
       else
@@ -30,7 +31,8 @@ class ComputeEnvironmentsController < ApplicationController
   end
 
   def update
-    @compute_environment.update(compute_environment_params)
+    @compute_environment.update!(compute_environment_params)
+    @compute_environment.infrastructure_update_later if params[:provision].present?
 
     respond_to do |format|
       format.html { redirect_to @compute_environment, notice: "Compute environment was successfully updated." }
@@ -39,30 +41,11 @@ class ComputeEnvironmentsController < ApplicationController
   end
 
   def destroy
-    @compute_environment.destroy!
-    respond_to do |format|
-      format.html { redirect_to compute_environments_path, status: :see_other, notice: "Compute environment was successfully destroyed." }
-      format.json { head :no_content }
-    end
-  end
-
-  def provision
-    @compute_environment.infrastructure_create_later
-
-    respond_to do |format|
-      format.html { redirect_to @compute_environment, notice: "Compute environment was successfully provisioned." }
-      format.json { head :ok }
-    end
-  end
-
-  def provision_update
-  end
-
-  def deprovision
+    @compute_environment.discard
     @compute_environment.infrastructure_delete_later
 
     respond_to do |format|
-      format.html { redirect_to @compute_environment, notice: "Compute environment was successfully deprovisioned." }
+      format.html { redirect_to compute_environments_path, status: :see_other, notice: "Compute environment was successfully destroyed." }
       format.json { head :no_content }
     end
   end

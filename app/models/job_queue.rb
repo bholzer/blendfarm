@@ -1,5 +1,7 @@
 class JobQueue < ApplicationRecord
   include InfrastructureResourceable
+  include Discard::Model
+
   validates :name, presence: true
   validates :priority, presence: true, numericality: { greater_than_or_equal_to: 0 }
   validates :state, presence: true

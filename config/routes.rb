@@ -14,8 +14,13 @@ Rails.application.routes.draw do
     resources :assets, controller: "projects/assets"
   end
 
-  resources :compute_environments
-  resources :job_definitions
+  resources :compute_environments do
+    resources :provisioning, controller: "compute_environments/provisioning"
+  end
+
+  # resources :job_definitions do
+  #   resources :provisioning, controller: "job_definitions/provisioning"
+  # end
 
   # Defines the root path route ("/")
   root "home#index"

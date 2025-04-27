@@ -1,5 +1,7 @@
 class JobDefinition < ApplicationRecord
   include InfrastructureResourceable
+  include Discard::Model
+
   PLATFORM_CAPABILITIES = [ "EC2", "FARGATE" ].freeze
 
   validates :name, presence: true

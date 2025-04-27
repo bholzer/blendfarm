@@ -1,5 +1,7 @@
 class ComputeEnvironment < ApplicationRecord
   include InfrastructureResourceable
+  include Discard::Model
+
   validates :name, presence: true
   validates :state, presence: true
 
