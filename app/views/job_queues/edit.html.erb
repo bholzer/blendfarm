@@ -1,0 +1,11 @@
+<% content_for :title, "Edit Job Queue" %>
+<% content_for :page_links do %>
+    <%= render "shared/button_links", buttons: [
+      { text: "Back to job queues", path: job_queues_path }
+    ] %>
+<% end %>
+
+<%= render "shared/card" do %>
+  <%= render "job_queues/form", job_queue: @job_queue %>
+<% end %>
+

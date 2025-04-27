@@ -1,0 +1,42 @@
+<% content_for :title, "Job Queue" %>
+<% content_for :page_links do %>
+  <%= render "shared/button_links", buttons: [
+    { text: "Back to job queues", path: job_queues_path }
+  ] %>
+<% end %>
+
+<%= render "shared/card" do %>
+  <div class="divide-y dark:divide-gray-700">
+    <div class="pb-4 mb-4">
+      <dl class="grid grid-cols-1 md:grid-cols-4 gap-x-4 gap-y-2">
+        <div class="md:col-span-1">
+          <dt class="font-medium text-xl text-gray-500 dark:text-gray-400">Name</dt>
+          <dd class="mt-1 text-gray-900 dark:text-gray-100"><%= @job_queue.name %></dd>
+        </div>
+        <div class="md:col-span-1">
+          <dt class="font-medium text-xl text-gray-500 dark:text-gray-400">Priority</dt>
+          <dd class="mt-1 text-gray-900 dark:text-gray-100"><%= @job_queue.priority %></dd>
+        </div>
+        <div class="md:col-span-1">
+          <dt class="font-medium text-xl text-gray-500 dark:text-gray-400">Infrastructure Status</dt>
+          <dd class="mt-1 text-gray-900 dark:text-gray-100"><%= @job_queue.infrastructure_status.humanize %></dd>
+        </div>
+        <div class="md:col-span-1">
+          <dt class="font-medium text-xl text-gray-500 dark:text-gray-400">State</dt>
+          <dd class="mt-1 text-gray-900 dark:text-gray-100"><%= @job_queue.state.humanize %></dd>
+        </div>
+        <div class="md:col-span-4">
+          <dt class="font-medium text-xl text-gray-500 dark:text-gray-400">ARN</dt>
+          <dd class="mt-1 text-gray-900 dark:text-gray-100 break-all"><%= @job_queue.arn || content_tag(:em, "N/A") %></dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="flex gap-2 pt-4 items-center">
+      <%= render "shared/button_links", buttons: [
+          { text: "Edit", path: edit_job_queue_path(@job_queue) },
+          { text: "Delete", path: job_queue_path(@job_queue), style: :danger, method: :delete },
+      ].concat(job_queue_action_buttons(@job_queue)) %>
+    </div>
+  </div>
+<% end %>

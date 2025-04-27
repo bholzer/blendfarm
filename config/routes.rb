@@ -22,6 +22,10 @@ Rails.application.routes.draw do
     resource :provisioning, controller: "job_definitions/provisioning"
   end
 
+  resources :job_queues do
+    resource :provisioning, controller: "job_queues/provisioning"
+  end
+
   # Defines the root path route ("/")
   root "home#index"
 end
