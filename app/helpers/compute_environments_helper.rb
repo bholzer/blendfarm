@@ -17,4 +17,18 @@ module ComputeEnvironmentsHelper
       :gray
     end
   end
+
+  def compute_environment_action_buttons(compute_environment)
+    actions = []
+    if compute_environment.infrastructure_provisioned?
+      actions << { text: "Deprovision", path: compute_environment_provisioning_path(compute_environment), method: :delete }
+      actions << { text: "Update", path: compute_environment_provisioning_path(compute_environment), method: :put }
+    end
+
+    if compute_environment.infrastructure_unprovisioned?
+      actions << { text: "Provision", path: compute_environment_provisioning_path(compute_environment), method: :post }
+    end
+
+    actions
+  end
 end

@@ -41,7 +41,7 @@ module Infrastructure
           client.delete_compute_environment(compute_environment: model.arn)
           model.update!(
             arn: nil,
-            state: nil,
+            state: :disabled,
             infrastructure_status: :unprovisioned,
             infrastructure_status_message: "Deleted successfully"
           )

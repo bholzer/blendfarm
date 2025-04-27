@@ -8,22 +8,25 @@
 <%= render "shared/card" do %>
   <div class="divide-y dark:divide-gray-700">
     <div class="pb-4 mb-4">
-      <h2 class="text-lg font-semibold mb-2 dark:text-white"><%= @compute_environment.name %></h2>
-      <dl class="grid grid-cols-1 md:grid-cols-3 gap-x-4 gap-y-2">
+      <dl class="grid grid-cols-1 md:grid-cols-4 gap-x-4 gap-y-2">
         <div class="md:col-span-1">
-          <dt class="font-medium text-gray-500 dark:text-gray-400">Name</dt>
+          <dt class="font-medium text-xl text-gray-500 dark:text-gray-400">Name</dt>
           <dd class="mt-1 text-gray-900 dark:text-gray-100"><%= @compute_environment.name %></dd>
         </div>
         <div class="md:col-span-1">
-          <dt class="font-medium text-gray-500 dark:text-gray-400">State</dt>
+          <dt class="font-medium text-xl text-gray-500 dark:text-gray-400">State</dt>
           <dd class="mt-1 text-gray-900 dark:text-gray-100"><%= @compute_environment.state.humanize %></dd>
         </div>
         <div class="md:col-span-1">
-          <dt class="font-medium text-gray-500 dark:text-gray-400">Platform</dt>
+          <dt class="font-medium text-xl text-gray-500 dark:text-gray-400">Platform</dt>
           <dd class="mt-1 text-gray-900 dark:text-gray-100"><%= @compute_environment.platform_type %></dd>
         </div>
-        <div class="md:col-span-3">
-          <dt class="font-medium text-gray-500 dark:text-gray-400">ARN</dt>
+        <div class="md:col-span-1">
+          <dt class="font-medium text-xl text-gray-500 dark:text-gray-400">Infrastructure Status</dt>
+          <dd class="mt-1 text-gray-900 dark:text-gray-100"><%= @compute_environment.infrastructure_status.humanize %></dd>
+        </div>
+        <div class="md:col-span-4">
+          <dt class="font-medium text-xl text-gray-500 dark:text-gray-400">ARN</dt>
           <dd class="mt-1 text-gray-900 dark:text-gray-100 break-all"><%= @compute_environment.arn || content_tag(:em, "N/A") %></dd>
         </div>
       </dl>
@@ -38,32 +41,13 @@
       <% else %>
         <p class="text-gray-500 dark:text-gray-400"><em>No job queues associated.</em></p>
       <% end %>
-
-      <h3 class="font-semibold mt-6 mb-2 dark:text-white">Cloud Resource Details</h3>
-      <% begin %>
-        <% cloud_details = @compute_environment.infrastructure_fetch %>
-        <% if cloud_details %>
-          <dl class="grid grid-cols-1 md:grid-cols-3 gap-x-4 gap-y-2">
-            <% cloud_details.to_h.each do |key, value| %>
-              <div class="md:col-span-1 break-words">
-                <dt class="font-medium text-gray-500 dark:text-gray-400"><%= key.to_s.humanize %></dt>
-                <dd class="mt-1 text-gray-900 dark:text-gray-100"><%= value.is_a?(Array) || value.is_a?(Hash) ? value.inspect : value %></dd>
-              </div>
-            <% end %>
-          </dl>
-        <% else %>
-          <p class="text-gray-500 dark:text-gray-400"><em>Cloud resource details not available or not yet fetched.</em></p>
-        <% end %>
-      <% rescue => e %>
-        <p class="text-red-500"><em>Error fetching cloud details: <%= e.message %></em></p>
-      <% end %>
     </div>
 
     <div class="flex gap-2 pt-4 items-center">
       <%= render "shared/button_links", buttons: [
           { text: "Edit", path: edit_compute_environment_path(@compute_environment) },
-          { text: "Delete", path: compute_environment_path(@compute_environment), style: :danger, method: :delete }
-      ] %>
+          { text: "Delete", path: compute_environment_path(@compute_environment), style: :danger, method: :delete },
+      ].concat(compute_environment_action_buttons(@compute_environment)) %>
     </div>
   </div>
 <% end %>

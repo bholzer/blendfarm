@@ -15,7 +15,7 @@ Rails.application.routes.draw do
   end
 
   resources :compute_environments do
-    resources :provisioning, controller: "compute_environments/provisioning"
+    resource :provisioning, controller: "compute_environments/provisioning"
   end
 
   # resources :job_definitions do
