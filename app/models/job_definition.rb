@@ -10,5 +10,5 @@ class JobDefinition < ApplicationRecord
   validates :required_memory, presence: true
   validates :required_cpus, presence: true
   serialize :environment, coder: JSON
-  serialize :command, coder: JSON
+  serialize :command, coder: JSON, type: Array
 end

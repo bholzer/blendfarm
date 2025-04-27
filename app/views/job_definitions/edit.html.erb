@@ -1,0 +1,10 @@
+<% content_for :title, "Edit Job Definition" %>
+<% content_for :page_links do %>
+    <%= render "shared/button_links", buttons: [
+      { text: "Back to job definitions", path: job_definitions_path }
+    ] %>
+<% end %>
+
+<%= render "shared/card" do %>
+  <%= render "job_definitions/form", job_definition: @job_definition %>
+<% end %>

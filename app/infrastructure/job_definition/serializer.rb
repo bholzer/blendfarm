@@ -10,7 +10,7 @@ module Infrastructure
         {
           job_definition_name: job_definition.name,
           type: "container",
-          platform_capabilities: [ JobDefinition::PLATFORM_CAPABILITIES.first ],
+          platform_capabilities: [ ::JobDefinition::PLATFORM_CAPABILITIES.first ],
           ecs_properties: {
             task_properties: [ {
               containers: [ {
