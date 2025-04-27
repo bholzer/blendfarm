@@ -8,7 +8,7 @@ class Ec2Platform < ApplicationRecord
     less_than_or_equal_to: :maxv_cpus
   }
   validates :instance_types, presence: true
-  serialize :instance_types, coder: JSON
+  serialize :instance_types, coder: JSON, type: Array
 
   enum :allocation_strategy, {
     best_fit: "BEST_FIT",

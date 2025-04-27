@@ -1,0 +1,44 @@
+<div <%= tag.attributes(data: stimulus_controller_data) %> class="<%= wrapper_classes %>">
+  <%= form.select(
+        attribute,
+        grouped ? grouped_options_for_select(options, selected_values) : options_for_select(options, selected_values),
+        { include_hidden: false },
+        html_options.merge(
+          id: field_id,
+          multiple: multiple,
+          hidden: true, # Hide the actual select element visually
+          data: { select_component_target: "hiddenSelect" }
+        )
+      )
+  %>
+
+  <div class="<%= trigger_classes %>"
+       data-action="click->select-component#toggle"
+       data-select-component-target="button"
+       aria-haspopup="listbox"
+       aria-expanded="false"
+       aria-labelledby="<%= field_id %>_label <%= field_id %>_button">
+    <span class="block truncate" data-select-component-target="selectedDisplay">
+      <%= multiple ? "Select options..." : "Select an option..." %>
+    </span>
+    <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
+      <%# Heroicon: chevron-up-down %>
+      <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M10 3a.75.75 0 01.75.75v10.5a.75.75 0 01-1.5 0V3.75A.75.75 0 0110 3zM3.75 10a.75.75 0 01.75-.75h10.5a.75.75 0 010 1.5H4.5a.75.75 0 01-.75-.75z" clip-rule="evenodd" />
+      </svg>
+    </span>
+  </div>
+
+  <ul class="<%= dropdown_classes %> hidden"
+      data-select-component-target="dropdown optionsContainer"
+      tabindex="-1"
+      role="listbox"
+      aria-labelledby="<%= field_id %>_label"
+      aria-activedescendant="">
+
+    <%# Optional: Search Input - Add later if needed %>
+    <%# <li class="sticky top-0 z-10 bg-white px-3 py-2">
+      <input type="search" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" placeholder="Search..." data-action="input->select-component#filter" data-select-component-target="search">
+    </li> %>
+  </ul>
+</div>

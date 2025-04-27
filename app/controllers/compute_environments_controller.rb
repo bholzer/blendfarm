@@ -73,7 +73,7 @@ class ComputeEnvironmentsController < ApplicationController
         :allocation_strategy,
         :minv_cpus,
         :maxv_cpus,
-        :instance_types
+        instance_types: []
       ],
       "FargatePlatform" => [
         :maxv_cpus
