@@ -5,7 +5,9 @@
       <%= render SelectComponent.new(
         form: ec2_form,
         attribute: :instance_types,
-        options: {g1: [["m5.large", "m5.large"]], g2: [["m5.xlarge","m5.xlarge"]]},
+        options: Ec2Platform::INSTANCE_TYPES.
+          transform_keys { |key| key.to_s.humanize }.
+          transform_values { |v| v.map { |type| [type, type] }.sort },
         multiple: true
       ) %>
     </div>

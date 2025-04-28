@@ -18,12 +18,12 @@
        aria-haspopup="listbox"
        aria-expanded="false"
        aria-labelledby="<%= field_id %>_label <%= field_id %>_button">
-    <span data-select-component-target="selectedDisplay">
+    <span class="flex flex-wrap gap-1" data-select-component-target="selectedDisplay">
       <%= multiple ? "Select options..." : "Select an option..." %>
     </span>
   </div>
 
-  <ul class="hidden absolute mt-2 z-10 max-h-60 w-full overflow-hidden rounded-md dark:border-neutral-700 bg-white dark:bg-neutral-900 text-base shadow-lg ring-1 ring-gray-300 dark:ring-neutral-700 focus:outline-none sm:text-sm"
+  <ul class="hidden absolute mt-2 z-10 max-h-60 w-full overflow-auto rounded-md dark:border-neutral-700 bg-white dark:bg-neutral-900 text-base shadow-lg ring-1 ring-gray-300 dark:ring-neutral-700 focus:outline-none sm:text-sm"
       data-select-component-target="dropdown optionsContainer"
       tabindex="-1"
       role="listbox"

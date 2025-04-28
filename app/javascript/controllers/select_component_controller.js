@@ -109,7 +109,7 @@ export default class extends Controller {
         const option = this.optionsValue.find(opt => opt.value === value);
         const text = option ? option.text : value;
         const badgeHTML = `
-          <span class="inline-flex items-center gap-x-0.5 rounded-xs bg-gray-100 dark:bg-neutral-700 px-2 py-1 text-sm font-medium text-gray-600 dark:text-neutral-300 mr-1">
+          <span class="inline-flex items-center gap-x-0.5 rounded-xs bg-gray-100 dark:bg-neutral-700 px-2 py-1 text-sm font-medium text-gray-600 dark:text-neutral-300">
             ${text}
             <button type="button"
                     class="group relative -mr-1 h-3.5 w-3.5 rounded-xs hover:bg-gray-500/20 dark:hover:bg-neutral-600"
