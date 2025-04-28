@@ -1,4 +1,4 @@
-<div <%= tag.attributes(data: stimulus_controller_data) %> class="<%= wrapper_classes %>">
+<div <%= tag.attributes(data: stimulus_controller_data) %> class="<%= wrapper_classes %>" id="<%= field_id %>">
   <%= form.select(
         attribute,
         grouped ? grouped_options_for_select(options, selected_values) : options_for_select(options, selected_values),
@@ -12,24 +12,18 @@
       )
   %>
 
-  <div class="<%= trigger_classes %>"
+  <div class="w-full form-select flex justify-between items-stretch mt-2 py-1.5 px-3 rounded-md bg-white focus:border-blue-500 focus:ring-blue-500 dark:bg-neutral-900 border dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500 dark:focus:ring-neutral-600"
        data-action="click->select-component#toggle"
        data-select-component-target="button"
        aria-haspopup="listbox"
        aria-expanded="false"
        aria-labelledby="<%= field_id %>_label <%= field_id %>_button">
-    <span class="block truncate" data-select-component-target="selectedDisplay">
+    <span data-select-component-target="selectedDisplay">
       <%= multiple ? "Select options..." : "Select an option..." %>
-    </span>
-    <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
-      <%# Heroicon: chevron-up-down %>
-      <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-        <path fill-rule="evenodd" d="M10 3a.75.75 0 01.75.75v10.5a.75.75 0 01-1.5 0V3.75A.75.75 0 0110 3zM3.75 10a.75.75 0 01.75-.75h10.5a.75.75 0 010 1.5H4.5a.75.75 0 01-.75-.75z" clip-rule="evenodd" />
-      </svg>
     </span>
   </div>
 
-  <ul class="<%= dropdown_classes %> hidden"
+  <ul class="hidden absolute mt-2 z-10 max-h-60 w-full overflow-hidden rounded-md dark:border-neutral-700 bg-white dark:bg-neutral-900 text-base shadow-lg ring-1 ring-gray-300 dark:ring-neutral-700 focus:outline-none sm:text-sm"
       data-select-component-target="dropdown optionsContainer"
       tabindex="-1"
       role="listbox"

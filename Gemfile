@@ -51,7 +51,7 @@ group :test do
 end
 
 gem "view_component", "~> 3.21"
-gem "tailwindcss-rails", "~> 3.1"
+gem "tailwindcss-rails", "~> 4.1"
 
 gem "aws-sdk-ecr", "~> 1.98"
 

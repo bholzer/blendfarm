@@ -1,8 +1,21 @@
 <%= form.fields_for :platform, platform do |ec2_form| %>
-  <div class="grid grid-cols-4 gap-4">
+  <div class="grid grid-cols-3 gap-4">
+    <div class="col-span-full">
+      <%= ec2_form.label :instance_types, "Instance Types", class: "text-md font-bold dark:text-white" %>
+      <%= render SelectComponent.new(
+        form: ec2_form,
+        attribute: :instance_types,
+        options: {g1: [["m5.large", "m5.large"]], g2: [["m5.xlarge","m5.xlarge"]]},
+        multiple: true
+      ) %>
+    </div>
     <div class="col-span-1">
       <%= ec2_form.label :allocation_strategy, "Allocation Strategy", class: "text-md font-bold dark:text-white" %>
-      <%= ec2_form.select :allocation_strategy, allocation_options, {}, class: "w-full mt-2 block py-1.5 px-3 rounded-md bg-white focus:border-blue-500 focus:ring-blue-500 dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500 dark:focus:ring-neutral-600" %>
+      <%= render SelectComponent.new(
+        form: ec2_form,
+        attribute: :allocation_strategy,
+        options: allocation_options
+      ) %>
     </div>
     <div class="col-span-1">
       <%= ec2_form.label :minv_cpus, "Min vCPUs", class: "text-md font-bold dark:text-white" %>
@@ -11,15 +24,6 @@
     <div class="col-span-1">
       <%= ec2_form.label :maxv_cpus, "Max vCPUs", class: "text-md font-bold dark:text-white" %>
       <%= ec2_form.number_field :maxv_cpus, class: "w-full mt-2 block py-1.5 px-3 rounded-md bg-white focus:border-blue-500 focus:ring-blue-500 dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500 dark:focus:ring-neutral-600" %>
-    </div>
-    <div class="col-span-4">
-      <%= ec2_form.label :instance_types, "Instance Types", class: "text-md font-bold dark:text-white" %>
-      <%= render SelectComponent.new(
-        form: ec2_form,
-        attribute: :instance_types,
-        options: {g1: [["m5.large", "m5.large"]], g2: [["m5.xlarge","m5.xlarge"]]},
-        multiple: true
-      ) %>
     </div>
   </div>
 <% end %>
