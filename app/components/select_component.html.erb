@@ -7,7 +7,7 @@
           id: field_id,
           multiple: multiple,
           hidden: true, # Hide the actual select element visually
-          data: { select_component_target: "hiddenSelect" }
+          data: (html_options[:data]||{}).merge({ select_component_target: "hiddenSelect" })
         )
       )
   %>

@@ -56,7 +56,10 @@ module Infrastructure
       end
 
       def fargate_platform_params
-        { type: "FARGATE" }
+        {
+          type: "FARGATE",
+          maxv_cpus: platform.maxv_cpus
+        }
       end
     end
   end

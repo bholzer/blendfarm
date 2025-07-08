@@ -22,11 +22,6 @@ FOREIGN KEY ("user_id")
   REFERENCES "users" ("id")
 );
 CREATE INDEX "index_projects_on_user_id" ON "projects" ("user_id") /*application='BlenderRenderFarm'*/;
-CREATE TABLE IF NOT EXISTS "compute_environments" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar NOT NULL, "state" varchar DEFAULT 'ENABLED' NOT NULL, "arn" varchar, "infrastructure_status" integer DEFAULT 0 NOT NULL, "infrastructure_status_message" text, "platform_type" varchar NOT NULL, "platform_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, "discarded_at" datetime(6) /*application='BlenderRenderFarm'*/);
-CREATE INDEX "index_compute_environments_on_platform" ON "compute_environments" ("platform_type", "platform_id") /*application='BlenderRenderFarm'*/;
-CREATE INDEX "index_compute_environments_on_name" ON "compute_environments" ("name") /*application='BlenderRenderFarm'*/;
-CREATE INDEX "index_compute_environments_on_state" ON "compute_environments" ("state") /*application='BlenderRenderFarm'*/;
-CREATE INDEX "index_compute_environments_on_infrastructure_status" ON "compute_environments" ("infrastructure_status") /*application='BlenderRenderFarm'*/;
 CREATE TABLE IF NOT EXISTS "ec2_platforms" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "allocation_strategy" varchar DEFAULT 'BEST_FIT' NOT NULL, "minv_cpus" integer DEFAULT 0 NOT NULL, "maxv_cpus" integer DEFAULT 4 NOT NULL, "instance_types" text DEFAULT '[]' NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL);
 CREATE TABLE IF NOT EXISTS "fargate_platforms" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "maxv_cpus" integer DEFAULT 4 NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL);
 CREATE TABLE IF NOT EXISTS "job_definitions" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar NOT NULL, "image" varchar DEFAULT 'ubuntu:latest' NOT NULL, "command" varchar NOT NULL, "environment" varchar DEFAULT '{}' NOT NULL, "required_memory" integer DEFAULT 1024 NOT NULL, "required_cpus" integer DEFAULT 1 NOT NULL, "required_gpus" integer, "revision" integer, "arn" varchar, "infrastructure_status" integer DEFAULT 0 NOT NULL, "infrastructure_status_message" text, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, "discarded_at" datetime(6) /*application='BlenderRenderFarm'*/);
@@ -42,12 +37,18 @@ FOREIGN KEY ("job_queue_id")
 CREATE INDEX "index_compute_environment_job_queues_on_compute_environment_id" ON "compute_environment_job_queues" ("compute_environment_id") /*application='BlenderRenderFarm'*/;
 CREATE INDEX "index_compute_environment_job_queues_on_job_queue_id" ON "compute_environment_job_queues" ("job_queue_id") /*application='BlenderRenderFarm'*/;
 CREATE UNIQUE INDEX "index_compute_env_job_queues" ON "compute_environment_job_queues" ("compute_environment_id", "job_queue_id") /*application='BlenderRenderFarm'*/;
-CREATE INDEX "index_compute_environments_on_discarded_at" ON "compute_environments" ("discarded_at") /*application='BlenderRenderFarm'*/;
 CREATE INDEX "index_job_definitions_on_discarded_at" ON "job_definitions" ("discarded_at") /*application='BlenderRenderFarm'*/;
 CREATE INDEX "index_job_queues_on_discarded_at" ON "job_queues" ("discarded_at") /*application='BlenderRenderFarm'*/;
 CREATE INDEX "index_projects_on_discarded_at" ON "projects" ("discarded_at") /*application='BlenderRenderFarm'*/;
 CREATE INDEX "index_users_on_discarded_at" ON "users" ("discarded_at") /*application='BlenderRenderFarm'*/;
+CREATE TABLE IF NOT EXISTS "compute_environments" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar NOT NULL, "state" varchar DEFAULT 'ENABLED' NOT NULL, "arn" varchar, "infrastructure_status" integer DEFAULT 0 NOT NULL, "infrastructure_status_message" text, "platform_type" varchar NOT NULL, "platform_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, "discarded_at" datetime(6), "compute_type" integer DEFAULT 0 NOT NULL /*application='BlenderRenderFarm'*/);
+CREATE INDEX "index_compute_environments_on_platform" ON "compute_environments" ("platform_type", "platform_id") /*application='BlenderRenderFarm'*/;
+CREATE INDEX "index_compute_environments_on_name" ON "compute_environments" ("name") /*application='BlenderRenderFarm'*/;
+CREATE INDEX "index_compute_environments_on_state" ON "compute_environments" ("state") /*application='BlenderRenderFarm'*/;
+CREATE INDEX "index_compute_environments_on_infrastructure_status" ON "compute_environments" ("infrastructure_status") /*application='BlenderRenderFarm'*/;
+CREATE INDEX "index_compute_environments_on_discarded_at" ON "compute_environments" ("discarded_at") /*application='BlenderRenderFarm'*/;
 INSERT INTO "schema_migrations" (version) VALUES
+('20250502041026'),
 ('20250427064259'),
 ('20250331023938'),
 ('20250330225518'),

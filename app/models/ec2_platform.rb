@@ -29,10 +29,10 @@ class Ec2Platform < ApplicationRecord
   validates :instance_types, presence: true
   serialize :instance_types, coder: JSON, type: Array
 
-  enum :allocation_strategy, {
-    best_fit: "BEST_FIT",
-    best_fit_progressive: "BEST_FIT_PROGRESSIVE",
-    spot_capacity_optimized: "SPOT_CAPACITY_OPTIMIZED",
-    spot_price_capacity_optimized: "SPOT_PRICE_CAPACITY_OPTIMIZED"
-  }
+  enum :allocation_strategy, [
+    :best_fit,
+    :best_fit_progressive,
+    :spot_capacity_optimized,
+    :spot_price_capacity_optimized
+  ]
 end

@@ -9,16 +9,32 @@ class ComputeEnvironmentsController < ApplicationController
   end
 
   def new
-    @compute_environment = ComputeEnvironment.new(platform: Ec2Platform.new)
+    raw_params = compute_environment_params
+    compute_type = raw_params[:compute_type]&.to_sym || :ec2
+    platform_class = ComputeEnvironment.platform_type_from_compute_type(compute_type)
+
+    @compute_environment = ComputeEnvironment.new(
+      raw_params.merge(
+        platform_type: platform_class.name,
+        platform: platform_class.new
+      )
+    )
   end
 
   def create
-    @compute_environment = ComputeEnvironment.new(compute_environment_params)
+    compute_type = params.dig(:compute_environment, :compute_type)&.to_sym
+    platform_class = ComputeEnvironment.platform_type_from_compute_type(compute_type)
+
+    @compute_environment = ComputeEnvironment.new(
+      platform_type: platform_class.name
+    )
+
+    @compute_environment.assign_attributes(compute_environment_params)
 
     respond_to do |format|
       if @compute_environment.save
         @compute_environment.infrastructure_create_later if params[:provision].present?
-        format.html { redirect_to @compute_environment, notice: "EC2 compute environment was successfully created." }
+        format.html { redirect_to @compute_environment, notice: "Compute environment was successfully created." }
         format.json { render :show, status: :created, location: @compute_environment }
       else
         format.html { render :new, status: :unprocessable_entity }
@@ -57,13 +73,16 @@ class ComputeEnvironmentsController < ApplicationController
   end
 
   def compute_environment_params
-    platform_type = params[:compute_environment][:platform_type]
+    ce_params = params.fetch(:compute_environment, {})
+    platform_type = ComputeEnvironment.platform_type_from_compute_type(
+      ce_params.fetch(:compute_type, ce_params.fetch(:compute_type, :ec2))
+    )
 
-    params.require(:compute_environment).permit(
+    ce_params.permit(
       :name,
       :state,
-      :platform_type,
-      platform_attributes: platform_attributes[platform_type]
+      :compute_type,
+      platform_attributes: platform_attributes.fetch(platform_type.name, [])
     )
   end
 
