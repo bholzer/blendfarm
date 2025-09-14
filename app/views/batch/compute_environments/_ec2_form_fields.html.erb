@@ -1,0 +1,31 @@
+<%= form.fields_for :platform, platform do |ec2_form| %>
+  <div class="grid grid-cols-3 gap-4">
+    <div class="col-span-full">
+      <%= ec2_form.label :instance_types, "Instance Types", class: "text-md font-bold dark:text-white" %>
+      <%= render SelectComponent.new(
+        form: ec2_form,
+        attribute: :instance_types,
+        options: Batch::Ec2Platform::INSTANCE_TYPES.
+          transform_keys { |key| key.to_s.humanize }.
+          transform_values { |v| v.map { |type| [type, type] }.sort },
+        multiple: true
+      ) %>
+    </div>
+    <div class="col-span-1">
+      <%= ec2_form.label :allocation_strategy, "Allocation Strategy", class: "text-md font-bold dark:text-white" %>
+      <%= render SelectComponent.new(
+        form: ec2_form,
+        attribute: :allocation_strategy,
+        options: allocation_options
+      ) %>
+    </div>
+    <div class="col-span-1">
+      <%= ec2_form.label :minv_cpus, "Min vCPUs", class: "text-md font-bold dark:text-white" %>
+      <%= ec2_form.number_field :minv_cpus, class: "w-full mt-2 block py-1.5 px-3 rounded-md bg-white focus:border-blue-500 focus:ring-blue-500 dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500 dark:focus:ring-neutral-600" %>
+    </div>
+    <div class="col-span-1">
+      <%= ec2_form.label :maxv_cpus, "Max vCPUs", class: "text-md font-bold dark:text-white" %>
+      <%= ec2_form.number_field :maxv_cpus, class: "w-full mt-2 block py-1.5 px-3 rounded-md bg-white focus:border-blue-500 focus:ring-blue-500 dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500 dark:focus:ring-neutral-600" %>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,17 @@
+<% content_for :title, "Job Queues" %>
+<% content_for :page_links do %>
+  <%= render "shared/button_links", buttons: [
+    { text: "New Job Queue", path: new_batch_job_queue_path }
+  ] %>
+<% end %>
+
+<%= render TableComponent.new(collection: @job_queues, columns: [
+  table_column(:name, row_header: true),
+  table_column(:priority),
+  table_column(:state),
+  table_column(:created_at) { |jq| jq.created_at.strftime("%Y-%m-%d %H:%M:%S") },
+  table_column(:actions) do |jq|
+    link_to "View", batch_job_queue_path(jq), class: "text-blue-500 hover:text-blue-600 hover:underline"
+  end
+]) %>
+

@@ -14,16 +14,18 @@ Rails.application.routes.draw do
     resources :assets, controller: "projects/assets"
   end
 
-  resources :compute_environments do
-    resource :provisioning, controller: "compute_environments/provisioning"
-  end
+  namespace :batch do
+    resources :compute_environments do
+      resource :provisioning, controller: "compute_environments/provisioning"
+    end
 
-  resources :job_definitions do
-    resource :provisioning, controller: "job_definitions/provisioning"
-  end
+    resources :job_definitions do
+      resource :provisioning, controller: "job_definitions/provisioning"
+    end
 
-  resources :job_queues do
-    resource :provisioning, controller: "job_queues/provisioning"
+    resources :job_queues do
+      resource :provisioning, controller: "job_queues/provisioning"
+    end
   end
 
   # Defines the root path route ("/")

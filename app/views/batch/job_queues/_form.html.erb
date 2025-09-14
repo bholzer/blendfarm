@@ -1,0 +1,54 @@
+<%= form_with(model: job_queue) do |form| %>
+  <div class="flex flex-col gap-4" data-controller="element-selector">
+    <% if job_queue.errors.any? %>
+      <div style="color: red">
+        <h2><%= pluralize(job_queue.errors.count, "error") %> prohibited this job queue from being saved:</h2>
+
+        <ul>
+          <% job_queue.errors.each do |error| %>
+            <li><%= error.full_message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div>
+      <%= form.label :name, class: "text-md font-bold dark:text-white" do %>
+        Name<span class="text-red-500">*</span>
+      <% end %>
+      <%= form.text_field :name, class: "w-full mt-2 block py-1.5 px-3 rounded-md bg-white focus:border-blue-500 focus:ring-blue-500 dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500 dark:focus:ring-neutral-600" %>
+    </div>
+    <div class="flex gap-4">
+      <div class="w-1/2">
+        <%= form.label :priority, class: "text-md font-bold dark:text-white" %>
+        <%= form.number_field :priority, class: "w-full mt-2 block py-1.5 px-3 rounded-md bg-white focus:border-blue-500 focus:ring-blue-500 dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500 dark:focus:ring-neutral-600" %>
+      </div>
+      <div class="w-1/2">
+        <%= form.label :state, class: "text-md font-bold dark:text-white" %>
+        <%= form.select :state,
+              options_for_select(Batch::JobQueue.states.keys.map { |state| [state.humanize, state] }),
+              {},
+              class: "w-full mt-2 block py-1.5 px-3 rounded-md bg-white focus:border-blue-500 focus:ring-blue-500 dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500 dark:focus:ring-neutral-600" %>
+      </div>
+    </div>
+
+    <div>
+      <%= form.label :compute_environment_ids, "Compute Environments", class: "text-md font-bold dark:text-white" do %>
+        Compute Environments<span class="text-red-500">*</span>
+      <% end %>
+      <div class="mt-2">
+        <%= render SelectComponent.new(
+          form: form,
+          attribute: :compute_environment_ids,
+          options: Batch::ComputeEnvironment.kept.infrastructure_provisioned.pluck(:name, :id),
+          multiple: true,
+          class: "w-full"
+        ) %>
+      </div>
+    </div>
+
+    <div class="mt-2">
+      <%= form.submit class: "bg-blue-600 hover:bg-blue-700 rounded-lg py-2 px-4 text-white" %>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,11 @@
+<% content_for :title, "New Compute Environment" %>
+<% content_for :page_links do %>
+    <%= render "shared/button_links", buttons: [
+      { text: "Back to compute environments", path: batch_compute_environments_path }
+    ] %>
+<% end %>
+
+<%= render "shared/card" do %>
+  <%= render "form", compute_environment: @compute_environment %>
+<% end %>
+
