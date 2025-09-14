@@ -1,0 +1,82 @@
+# Blender Docker Image Template for AWS Batch/ECS GPU Rendering
+# Variables will be replaced by build script: {{CUDA_BASE_IMAGE}}, {{BLENDER_VERSION}}, {{BLENDER_URL}}
+
+FROM {{CUDA_BASE_IMAGE}}
+
+# Set environment variables for AWS Batch/ECS GPU support
+ENV NVIDIA_VISIBLE_DEVICES=all
+ENV NVIDIA_DRIVER_CAPABILITIES=compute,utility
+ENV BLENDER_VERSION={{BLENDER_VERSION}}
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    wget \
+    xz-utils \
+    libxrender1 \
+    libxi6 \
+    libxkbcommon0 \
+    libxkbcommon-x11-0 \
+    libxss1 \
+    libgconf-2-4 \
+    libxcursor1 \
+    libxcomposite1 \
+    libasound2 \
+    libxdamage1 \
+    libxrandr2 \
+    libxinerama1 \
+    libatk1.0-0 \
+    libgtk-3-0 \
+    libdrm2 \
+    libxfixes3 \
+    libgl1-mesa-glx \
+    libegl1-mesa \
+    libgles2-mesa \
+    python3 \
+    python3-pip \
+    awscli \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python dependencies for AWS integration
+RUN pip3 install boto3 requests
+
+# Create blender user and directories
+RUN useradd -m -s /bin/bash blender && \
+    mkdir -p /opt/blender /app/scripts /app/output /app/input
+
+# Download and install Blender
+RUN wget -q {{BLENDER_URL}} -O /tmp/blender.tar.xz && \
+    tar -xf /tmp/blender.tar.xz -C /opt/blender --strip-components=1 && \
+    rm /tmp/blender.tar.xz && \
+    ln -s /opt/blender/blender /usr/local/bin/blender
+
+# Copy scripts
+COPY scripts/ /app/scripts/
+
+# Set permissions
+RUN chown -R blender:blender /app /opt/blender && \
+    chmod +x /app/scripts/*.py /app/scripts/*.sh
+
+# Copy and set up entrypoint
+COPY scripts/docker-entrypoint.sh /usr/local/bin/
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+
+# Switch to blender user
+USER blender
+
+# Test basic Blender installation (without GPU)
+RUN blender --version
+
+# Set working directory
+WORKDIR /app
+
+# Default entrypoint
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
+CMD []
+
+# Metadata
+LABEL maintainer="Blender Render Farm"
+LABEL version="{{BLENDER_VERSION}}"
+LABEL description="Blender {{BLENDER_VERSION}} with CUDA GPU support for AWS Batch/ECS"
+LABEL org.opencontainers.image.source="https://github.com/your-username/blender-render-farm"

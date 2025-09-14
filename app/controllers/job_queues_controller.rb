@@ -56,6 +56,6 @@ class JobQueuesController < ApplicationController
   end
 
   def job_queue_params
-    params.require(:job_queue).permit(:name, :priority, :state)
+    params.require(:job_queue).permit(:name, :priority, :state, compute_environment_ids: [])
   end
 end
