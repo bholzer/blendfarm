@@ -50,7 +50,7 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "view_component", "~> 3.21"
+gem "view_component", "~> 4.0"
 gem "tailwindcss-rails", "~> 4.1"
 
 gem "aws-sdk-ecr", "~> 1.98"
