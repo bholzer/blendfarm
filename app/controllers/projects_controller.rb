@@ -16,10 +16,11 @@ class ProjectsController < ApplicationController
   end
 
   def create
-    @project = current_user.projects.build(project_params)
+    @project = current_user.projects.build(project_params.except(:files))
 
     respond_to do |format|
       if @project.save
+        handle_file_uploads(@project)
         format.html { redirect_to @project, notice: "Project was successfully created." }
         format.json { render :show, status: :created, location: @project }
       else
@@ -31,7 +32,8 @@ class ProjectsController < ApplicationController
 
   def update
     respond_to do |format|
-      if @project.update(project_params)
+      if @project.update(project_params.except(:files))
+        handle_file_uploads(@project)
         format.html { redirect_to @project, notice: "Project was successfully updated." }
         format.json { render :show, status: :ok, location: @project }
       else
@@ -56,6 +58,14 @@ class ProjectsController < ApplicationController
     end
 
     def project_params
-      params.require(:project).permit([ :name, :description, assets: [] ])
+      params.require(:project).permit([ :name, :description, files: [] ])
+    end
+
+    def handle_file_uploads(project)
+      return unless params[:project][:files].present?
+
+      params[:project][:files].reject(&:blank?).each do |file|
+        project.assets.create!(file: file)
+      end
     end
 end

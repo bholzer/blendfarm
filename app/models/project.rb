@@ -1,6 +1,6 @@
 class Project < ApplicationRecord
   include Discard::Model
   belongs_to :user
-  has_many_attached :blend_files
+  has_many :assets, dependent: :destroy
   validates_presence_of :name
 end

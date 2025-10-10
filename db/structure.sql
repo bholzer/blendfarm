@@ -47,7 +47,17 @@ CREATE INDEX "index_compute_environments_on_name" ON "compute_environments" ("na
 CREATE INDEX "index_compute_environments_on_state" ON "compute_environments" ("state") /*application='BlenderRenderFarm'*/;
 CREATE INDEX "index_compute_environments_on_infrastructure_status" ON "compute_environments" ("infrastructure_status") /*application='BlenderRenderFarm'*/;
 CREATE INDEX "index_compute_environments_on_discarded_at" ON "compute_environments" ("discarded_at") /*application='BlenderRenderFarm'*/;
+CREATE TABLE IF NOT EXISTS "assets" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "project_id" integer, "job_id" integer, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_482b1a75cc"
+FOREIGN KEY ("project_id")
+  REFERENCES "projects" ("id")
+, CONSTRAINT "fk_rails_7ee1c9acb0"
+FOREIGN KEY ("job_id")
+  REFERENCES "jobs" ("id")
+);
+CREATE INDEX "index_assets_on_project_id" ON "assets" ("project_id") /*application='BlenderRenderFarm'*/;
+CREATE INDEX "index_assets_on_job_id" ON "assets" ("job_id") /*application='BlenderRenderFarm'*/;
 INSERT INTO "schema_migrations" (version) VALUES
+('20250914035616'),
 ('20250502041026'),
 ('20250427064259'),
 ('20250331023938'),

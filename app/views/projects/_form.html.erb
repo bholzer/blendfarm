@@ -24,12 +24,9 @@
     </div>
 
     <div>
-      <%= form.label :assets, class: "text-md font-bold dark:text-white" %>
-      <% project.assets.each do |asset| %>
-        <%= form.hidden_field :assets, multiple: true, value: asset.signed_id %>
-      <% end %>
-
-      <%= form.file_field :assets, multiple: true, direct_upload: true %>
+      <%= form.label :files, "Files", class: "text-md font-bold dark:text-white" %>
+      <%= form.file_field :files, multiple: true, direct_upload: true %>
+      <p class="text-xs text-gray-500 mt-1">Upload .blend files and other project assets</p>
     </div>
     <div class="mt-2">
       <%= form.submit class: "bg-blue-600 hover:bg-blue-700 rounded-lg py-2 px-4 text-white" %>

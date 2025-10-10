@@ -17,18 +17,33 @@
         <% end %>
       </p>
 
-      <% @project.assets.each do |asset| %>
-        <%= image_tag asset.variant(resize_to_limit: [100, 100]) %>
-      <% end %>
-      <div>
-        <%= form_with model: @project do |form| %>
-          <%= form.label :assets, class: "text-md font-bold dark:text-white" %>
-          <% @project.assets.each do |asset| %>
-            <%= form.hidden_field :assets, multiple: true, value: asset.signed_id %>
-          <% end %>
+      <div class="mt-4">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+            📁 Assets (<%= @project.assets.count %>)
+          </h3>
+          <%= link_to "Manage Files", project_assets_path(@project),
+                      class: "text-blue-600 hover:text-blue-800 text-sm font-medium" %>
+        </div>
 
-          <%= form.file_field :assets, multiple: true, direct_upload: true %>
-          <%= form.submit "Upload" %>
+        <% if @project.assets.any? %>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <% @project.assets.each do |asset| %>
+              <div class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                <span class="text-blue-600">📁</span>
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm font-medium text-gray-900 dark:text-white truncate">
+                    <%= asset.file.filename %>
+                  </p>
+                  <p class="text-xs text-gray-500 dark:text-gray-400">
+                    <%= number_to_human_size(asset.file.blob.byte_size) %> • <%= asset.asset_type.humanize %>
+                  </p>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="text-gray-500 dark:text-gray-400 text-sm">No assets uploaded yet.</p>
         <% end %>
       </div>
     </div>
