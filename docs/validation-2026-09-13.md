@@ -7,6 +7,10 @@ The implementation is in parent commit
 `9b2cc20dd203c849734b1e90ce14cd7a43b0153e`; the tested revision additionally formats
 the worker README. Later handoff commits contain documentation only.
 
+The sections below through "Evidence not obtained" describe the original stage.
+The [continuation](#continuation-local-runtime-and-aws-readiness) records the
+subsequent real local builds/renders and restored AWS/GitHub access separately.
+
 ## Aggregate result
 
 `npm run check` completed with exit code **0**. It ran the same aggregate command
@@ -74,3 +78,159 @@ binary, Docker build, NVIDIA device, cold image pull, fresh-account installation
 cross-account ECR permission, deployed network, drain audit, upgrade, or restore
 test was exercised. The image catalog remains empty. M01 and its live G01–G04/V20
 gates remain open; M02–M08 are not implemented.
+
+## Continuation: local runtime and AWS readiness
+
+Date: 2026-09-13. Tested implementation revision:
+**`732941a797ea760f5ce97ab115daacd17d650aa3`**. Subsequent handoff edits are
+documentation only. The preserved starting branch was
+`725eb8bd67a080114df2c6062e0a2befe3176bc9`.
+
+### Aggregate and review
+
+`npm run check` exited **0** after the integration fixes. Exact runtimes:
+Node **24.21.0**, npm **11.9.0**, Python **3.12.14**, uv **0.12.11**.
+Node's official Darwin arm64 archive SHA-256 was verified before extraction;
+locked npm/uv dependencies installed without changing lockfiles.
+
+| Layer                         | Passing cases |
+| ----------------------------- | ------------: |
+| Executable lint policy        |             4 |
+| TypeScript shared contracts   |            67 |
+| CDK infrastructure assertions |             5 |
+| Python shared contracts       |            75 |
+| Python worker behavior        |            49 |
+| Python cloud-smoke behavior   |             8 |
+| **Total**                     |       **208** |
+
+ESLint/Ruff, Prettier/Ruff formatting, strict TypeScript, strict mypy across
+35 source files, generated-contract drift, and offline synthesis also passed.
+The full local log is `build/aggregate-check.log`. Two numeric-runtime regressions
+were exercised during the failure/fix cycle; all nine focused device/scene tests
+passed after the fixes.
+
+Two implementation agents and two independent reviewers completed this stage,
+with independent rechecks after fixes. See
+[review findings](reviews/2026-09-13-runtime-readiness.md) and
+[runtime decision](decisions/0005-real-runtime-candidate.md).
+
+### Actual image and Blender execution
+
+Docker **28.5.2**, OrbStack Linux arm64 host, **linux/amd64 execution**. This is
+local emulation, not native AWS x86 hardware or NVIDIA execution. The isolated
+digest-pinned BuildKit builder was removed after use; unrelated containers and
+builders were not changed.
+
+Selected Blender **4.5.13 LTS**, official archive **378033952 bytes**, SHA-256
+`da4e69b06b75b9e642d106496c50e7e240218b411d2f6e18271c1d1d819cef91`.
+All 14 locked Linux/CPython 3.12 wheels were downloaded and hash-verified.
+Exact upstream/base/snapshot/frontend/builder provenance and build commands are
+in [image preparation](../workers/blender/images/README.md) and
+`build/runtime-inputs/candidate.json`.
+
+The runtime base and both workers built. Worker RUN instructions had networking
+disabled and installed only local hash-locked wheels. These are **local OCI
+manifest digests, not published regional ECR objects**:
+
+| Image | OCI manifest SHA-256                                               | Referenced stored bytes |
+| ----- | ------------------------------------------------------------------ | ----------------------: |
+| Base  | `f4aadbeb56ed01ef637175e4dbaf35bbc209f80d5429f49441934d021335fff7` |               126352110 |
+| CPU   | `8bcc51a63b42d354073bcf57dfcd6326e4295364ef046ca8eca1c575175ba00e` |              1046037557 |
+| GPU   | `4f0730ee992d396af30d989d2e0f9029c83546e408eef1d271500a7250c1dc1c` |              1046037833 |
+
+Every referenced manifest/config/layer blob was checked for existence, exact
+descriptor byte length and SHA-256: seven base blobs and sixteen per worker.
+Loaded Docker configuration IDs matched the corresponding OCI configurations,
+linux/amd64 architecture, UID/GID **10001:10001**, variant, and `HOME=/scratch`.
+Each loaded image reports **1973295611 bytes**; stored/compressed descriptor
+bytes and loaded image size are different measurements.
+
+Seventeen worker/contract runtime Python files in the CPU image match the checked
+checkout byte-for-byte. The copied build helper predates its final Ruff formatting,
+and image documentation predates final handoff text; neither is worker execution
+code. This is not a claim of bit-identical rebuilding from every final doc byte.
+Source hashes, OCI layouts, metadata, OS package inventory and CLI help/version
+are retained under `build/runtime-inputs/`.
+
+The exact real fixture command used the CPU image, `--network none`, four CPUs,
+8 GiB memory, default image UID/GID, read-only fixture mounts, and a writable
+evidence mount:
+
+```sh
+docker run --rm --platform linux/amd64 --network none --cpus 4 --memory 8g \
+  --mount "type=bind,src=$PWD/fixtures,dst=/app/fixtures,readonly" \
+  --mount "type=bind,src=$PWD/packages/contracts/fixtures,dst=/app/packages/contracts/fixtures,readonly" \
+  --mount "type=bind,src=$PWD/build/runtime-inputs/local-cpu-final,dst=/scratch/evidence" \
+  --entrypoint python blendfarm-candidate:4.5.13-cpu \
+  -m workers.blender.smoke --blender-bin /opt/blender/blender \
+  --blender-version 4.5.13 --device-policy CPU --output /scratch/evidence
+```
+
+Exit **0**. The generated packed scene's saved 96×96, 50%, four-sample values
+were overridden: **frame 1, 320×180, 100%, eight samples, PNG, CPU backend**.
+Driver-reported render duration: **2.061412742943503 seconds**. PNG decoded and
+was visually inspected; SHA-256:
+`4cc1f39d1701b9ade892e9d7124a5c76d598e1200c92caccf65a28ec8b29f5d3`.
+The report, output, scene and command log are in
+`build/runtime-inputs/local-cpu-final/`. This timing excludes AWS startup,
+download, upload and drain, and is not a GPU/production performance estimate.
+
+Actual binary help exposed the required CLI flags. Real driver probes verified:
+
+- Exact 4.5.13 CPU: `RUNTIME_READY`, actual CPU backend.
+- Requested 4.5.12 against 4.5.13: `INCOMPATIBLE_RUNTIME` / code 31.
+- GPU image with OPTIX and OPTIX_WITH_CUDA_FALLBACK on this GPU-less host:
+  both `INCOMPATIBLE_RUNTIME` / code 31, no CPU fallback, no frames.
+- All probes ran UID/GID 10001 with writable scratch/home and networking disabled.
+
+The initial real runs reproduced the LTS display-version rejection, invalid OCI
+index, bundled factory-asset rejection, and nonroot home warning. Corrected
+execution passed; no input-specific asset filename exception was added.
+
+### Read-only cloud and publication evidence
+
+The preserved branch push succeeded; GitHub returned the expected remote tip.
+[Remote Quality run 34783501761](https://github.com/bholzer/blendfarm/actions/runs/34783501761)
+passed for `725eb8bd`. Remote `main` remains
+`d8cd1de87eb2fb24325884bfc2ee4f6a1739b5e6`.
+
+`AWS_PROFILE=uo-sandbox-admin` authenticated in `us-east-2`. Thirty recorded
+read-only AWS CLI calls obtained AMI, quotas, narrow resource existence/usage
+and regional price evidence. The selected candidate is
+`ami-0330691dbc11ff3d6`, Amazon x86 ECS AL2023 GPU, `/dev/xvda`, with published
+NVIDIA **580.159.03** metadata; proposed instance **g6.xlarge**.
+Observed quotas: **140** Fargate On-Demand vCPUs, **8** G/VT Spot vCPUs,
+**0** G/VT On-Demand vCPUs. Offerings are not capacity guarantees.
+The exact proposed stack and two smoke ECR repositories were absent.
+
+The synthesized template SHA-256 is
+`7934f6382b568f9f1baa515f8fb8fff5a2dab9a31d749382f7b400a797315938`.
+Readiness commands/raw results/prices are in `build/smoke/readiness/`;
+the concrete unapproved scope is `build/smoke/authorization-request.json`.
+No complete CloudFormation parameters or regional worker digests were fabricated.
+
+The V11 restoration procedure was exercised only as a throwaway local shell
+scenario with fake AWS functions: failing inventory (exit 42) and absent summary
+(exit 5) occurred after restoration; a nonterminal provider result stopped
+(exit 1) without removing denial. `build/smoke/local-v11-restoration.json`
+records these observations. They do not prove live IAM propagation or AWS recovery.
+
+### Inventory and remaining gate
+
+**No AWS mutation, ECR publication, resource launch, quota request or deletion
+occurred.** Local candidate tags/OCI layouts, downloaded inputs, evidence, Node/uv
+tooling, `.venv` and npm dependencies remain for the next session. The owned
+`blendfarm-runtime-local` builder was removed and its container inventory is
+empty. Ephemeral render/probe containers used `--rm`; no smoke service remains.
+
+Next: obtain explicit authorization for candidate ECR publication, the sequential
+utility/CPU/GPU Spot baseline (**$10 planning contingency**), separately scoped
+V11 utility failures/recovery (**$2**), and exact-resource cleanup including
+retained versions/table/logs/exclusive repositories. These are not enforced dollar
+caps. G03 additionally needs a separately authorized publisher/install account
+pair; one-account pulls cannot prove it.
+
+Real NVIDIA/AMI compatibility, regional image pulls, AWS claims/logs/S3/network,
+cold startup, permission-removal behavior, V20 drain, cross-account distribution,
+and vulnerability/license clearance remain unverified. The supported catalog
+stays empty and M02–M08 remain unstarted.
