@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://blendfarm.dev/contracts/v1/render-task-request.schema.json",
+  "title": "RenderTaskRequest",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "installationId": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/identifier"
+    },
+    "runId": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/identifier"
+    },
+    "taskId": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/identifier"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "configDigest": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/digest"
+    },
+    "runKind": {
+      "const": "RENDER"
+    },
+    "taskKind": {
+      "const": "RENDER"
+    },
+    "source": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/s3Pointer"
+    },
+    "sceneEntry": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/safePath"
+    },
+    "sceneName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "frames": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/frames"
+    },
+    "blenderVersion": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/semver"
+    },
+    "devicePolicy": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/devicePolicy"
+    },
+    "render": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/renderSettings"
+    },
+    "limits": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/limits"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "installationId",
+    "runId",
+    "taskId",
+    "attempt",
+    "configDigest",
+    "runKind",
+    "taskKind",
+    "source",
+    "sceneEntry",
+    "frames",
+    "blenderVersion",
+    "devicePolicy",
+    "render",
+    "limits"
+  ],
+  "additionalProperties": false
+}

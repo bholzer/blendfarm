@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "installationId": "install_smoke",
+  "runKind": "RENDER",
+  "taskKind": "RENDER",
+  "runId": "run_smoke",
+  "taskId": "000001",
+  "attempt": 1,
+  "configDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "source": {
+    "bucket": "blendfarm-smoke-data",
+    "key": "installations/install_smoke/inputs/asset_smoke/source.blend",
+    "versionId": "source-version-1",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "bytes": 1024
+  },
+  "sceneEntry": "source.blend",
+  "frames": [1],
+  "blenderVersion": "4.5.3",
+  "devicePolicy": "CPU",
+  "render": {
+    "engine": "CYCLES",
+    "resolutionX": 320,
+    "resolutionY": 180,
+    "resolutionPercentage": 100,
+    "samples": 8,
+    "format": "PNG"
+  },
+  "limits": {
+    "runtimeSeconds": 900,
+    "scratchBytes": 85899345920,
+    "maxExpandedSourceBytes": 42949672960
+  }
+}

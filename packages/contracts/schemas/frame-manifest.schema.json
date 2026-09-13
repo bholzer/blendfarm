@@ -1,0 +1,346 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://blendfarm.dev/contracts/v1/frame-manifest.schema.json",
+  "title": "FrameManifest",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "installationId": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/identifier"
+    },
+    "runId": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/identifier"
+    },
+    "taskId": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/identifier"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "batchJobId": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/identifier"
+    },
+    "configDigest": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/digest"
+    },
+    "executionId": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/identifier"
+    },
+    "frame": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/frame"
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "oneOf": [
+        {
+          "minItems": 1,
+          "maxItems": 1,
+          "items": [
+            {
+              "type": "object",
+              "properties": {
+                "bucket": {
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 63,
+                  "pattern": "^[a-z0-9][a-z0-9.-]+[a-z0-9](?![\\s\\S])"
+                },
+                "key": {
+                  "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/safePath"
+                },
+                "versionId": {
+                  "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/versionId"
+                },
+                "sha256": {
+                  "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/sha256"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 85899345920
+                },
+                "role": {
+                  "const": "primary"
+                },
+                "contentType": {
+                  "enum": ["image/png", "image/x-exr", "image/jpeg"]
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 16384
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 16384
+                }
+              },
+              "required": [
+                "bucket",
+                "key",
+                "versionId",
+                "sha256",
+                "bytes",
+                "role",
+                "contentType",
+                "width",
+                "height"
+              ],
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "preview"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "contentType": {
+                        "const": "image/jpeg"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "primary"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "contentType": {
+                        "enum": ["image/png", "image/x-exr"]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "additionalItems": false
+        },
+        {
+          "minItems": 2,
+          "maxItems": 2,
+          "items": [
+            {
+              "type": "object",
+              "properties": {
+                "bucket": {
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 63,
+                  "pattern": "^[a-z0-9][a-z0-9.-]+[a-z0-9](?![\\s\\S])"
+                },
+                "key": {
+                  "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/safePath"
+                },
+                "versionId": {
+                  "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/versionId"
+                },
+                "sha256": {
+                  "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/sha256"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 85899345920
+                },
+                "role": {
+                  "const": "primary"
+                },
+                "contentType": {
+                  "enum": ["image/png", "image/x-exr", "image/jpeg"]
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 16384
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 16384
+                }
+              },
+              "required": [
+                "bucket",
+                "key",
+                "versionId",
+                "sha256",
+                "bytes",
+                "role",
+                "contentType",
+                "width",
+                "height"
+              ],
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "preview"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "contentType": {
+                        "const": "image/jpeg"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "primary"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "contentType": {
+                        "enum": ["image/png", "image/x-exr"]
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "bucket": {
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 63,
+                  "pattern": "^[a-z0-9][a-z0-9.-]+[a-z0-9](?![\\s\\S])"
+                },
+                "key": {
+                  "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/safePath"
+                },
+                "versionId": {
+                  "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/versionId"
+                },
+                "sha256": {
+                  "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/sha256"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 85899345920
+                },
+                "role": {
+                  "const": "preview"
+                },
+                "contentType": {
+                  "enum": ["image/png", "image/x-exr", "image/jpeg"]
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 16384
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 16384
+                }
+              },
+              "required": [
+                "bucket",
+                "key",
+                "versionId",
+                "sha256",
+                "bytes",
+                "role",
+                "contentType",
+                "width",
+                "height"
+              ],
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "preview"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "contentType": {
+                        "const": "image/jpeg"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "primary"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "contentType": {
+                        "enum": ["image/png", "image/x-exr"]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "additionalItems": false
+        }
+      ]
+    },
+    "renderSeconds": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 259200
+    },
+    "uploadSeconds": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 259200
+    },
+    "actualDevice": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/actualDevice"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "installationId",
+    "runId",
+    "taskId",
+    "attempt",
+    "batchJobId",
+    "configDigest",
+    "frame",
+    "artifacts",
+    "renderSeconds",
+    "uploadSeconds"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "status": "BLOCKED_G01_AND_M01",
+  "supported": [],
+  "protocolFixtureVersion": "4.5.3",
+  "reason": "No Blender binary, image digest, CPU render, GPU render, or cold AWS network result has been certified. The fixture version is not a support or security claim.",
+  "requiredEvidence": [
+    "Select a maintained patched Blender release from official release metadata",
+    "Record upstream archive SHA-256, base-image digest and built regional image digest",
+    "Verify pinned binary CLI flags, exact version and nondefault-resolution PNG fixture",
+    "CPU success without invoking GPU setup",
+    "NVIDIA OptiX success and explicit CUDA fallback fixture with no CPU fallback",
+    "GPU-compatible ECS AMI, NVIDIA minimum driver and supported instance-family evidence",
+    "Fresh uncached CPU and GPU AWS Batch runs, public IP, logs, S3/DynamoDB access",
+    "Scratch reservation measurements, cancellation and teardown inventory"
+  ]
+}

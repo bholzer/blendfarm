@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "bucket": "blendfarm-smoke-data",
+    "key": "installations/install_smoke/inputs/asset_smoke/source.blend",
+    "versionId": "source-version-1",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "bytes": 1024
+  },
+  "sceneEntry": "source.blend",
+  "frames": [1],
+  "blenderVersion": "4.5.3",
+  "devicePolicy": "CPU",
+  "render": {
+    "engine": "CYCLES",
+    "resolutionX": 320,
+    "resolutionY": 180,
+    "resolutionPercentage": 100,
+    "samples": 8,
+    "format": "PNG"
+  },
+  "imageDigest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "architecture": "X86_64"
+}

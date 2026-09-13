@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "installationId": "install_smoke",
+  "runId": "run_smoke",
+  "taskId": "000001",
+  "attempt": 1,
+  "configDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "batchJobId": "batch_smoke",
+  "executionId": "execution_smoke",
+  "frame": 1,
+  "artifacts": [
+    {
+      "role": "primary",
+      "bucket": "blendfarm-smoke-data",
+      "key": "installations/install_smoke/attempts/run_smoke/000001/1/batch_smoke/frames/000001/image.png",
+      "versionId": "frame-version-1",
+      "bytes": 2048,
+      "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "contentType": "image/png",
+      "width": 320,
+      "height": 180
+    }
+  ],
+  "renderSeconds": 0.5,
+  "uploadSeconds": 0.25,
+  "actualDevice": {
+    "backend": "CPU",
+    "devices": ["CPU"]
+  }
+}

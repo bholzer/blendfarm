@@ -1,0 +1,257 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://blendfarm.dev/contracts/v1/task-summary.schema.json",
+  "title": "TaskSummary",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "installationId": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/identifier"
+    },
+    "runId": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/identifier"
+    },
+    "taskId": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/identifier"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "batchJobId": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/identifier"
+    },
+    "configDigest": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/digest"
+    },
+    "executionId": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/identifier"
+    },
+    "taskKind": {
+      "const": "RENDER"
+    },
+    "outcome": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/outcome"
+    },
+    "frameManifests": {
+      "type": "array",
+      "items": {
+        "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/s3Pointer"
+      },
+      "maxItems": 10000,
+      "uniqueItems": true
+    },
+    "actualDevice": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/actualDevice"
+    },
+    "error": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/workerError"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "installationId",
+    "runId",
+    "taskId",
+    "attempt",
+    "batchJobId",
+    "configDigest",
+    "taskKind",
+    "outcome",
+    "frameManifests"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "SUCCESS"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "frameManifests": {
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "not": {
+          "required": ["error"]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "DUPLICATE_EXECUTION"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "const": "DUPLICATE_EXECUTION"
+              }
+            },
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "CANCELLED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "const": "CANCELLED"
+              }
+            },
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "INVALID_SCENE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "const": "INVALID_SCENE"
+              }
+            },
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "INCOMPATIBLE_RUNTIME"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "const": "INCOMPATIBLE_RUNTIME"
+              }
+            },
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "RESOURCE_EXHAUSTED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "const": "RESOURCE_EXHAUSTED"
+              }
+            },
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "TRANSIENT_IO"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "const": "TRANSIENT_IO"
+              }
+            },
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "RENDER_FAILED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "const": "RENDER_FAILED"
+              }
+            },
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "INTERNAL_WORKER_ERROR"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "const": "INTERNAL_WORKER_ERROR"
+              }
+            },
+            "type": "object"
+          }
+        }
+      }
+    }
+  ]
+}

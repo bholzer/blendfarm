@@ -1,0 +1,28 @@
+{
+  "configuration": {
+    "schemaVersion": 1,
+    "source": {
+      "bucket": "blendfarm-smoke-data",
+      "key": "installations/install_smoke/inputs/asset_smoke/source.blend",
+      "versionId": "source-version-1",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "bytes": 1024
+    },
+    "sceneEntry": "source.blend",
+    "frames": [1],
+    "blenderVersion": "4.5.3",
+    "devicePolicy": "CPU",
+    "render": {
+      "engine": "CYCLES",
+      "resolutionX": 320,
+      "resolutionY": 180,
+      "resolutionPercentage": 100,
+      "samples": 8,
+      "format": "PNG"
+    },
+    "imageDigest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "architecture": "X86_64"
+  },
+  "canonical": "{\"architecture\":\"X86_64\",\"blenderVersion\":\"4.5.3\",\"devicePolicy\":\"CPU\",\"frames\":[1],\"imageDigest\":\"sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"render\":{\"engine\":\"CYCLES\",\"format\":\"PNG\",\"resolutionPercentage\":100,\"resolutionX\":320,\"resolutionY\":180,\"samples\":8},\"sceneEntry\":\"source.blend\",\"schemaVersion\":1,\"source\":{\"bucket\":\"blendfarm-smoke-data\",\"bytes\":1024,\"key\":\"installations/install_smoke/inputs/asset_smoke/source.blend\",\"sha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"versionId\":\"source-version-1\"}}",
+  "digest": "sha256:45d479279bfb8a4ba0ba1f4e6b4b79855c1a39e3c06697c5bfe07583f11d0611"
+}

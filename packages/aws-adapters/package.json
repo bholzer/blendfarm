@@ -1,0 +1,7 @@
+{
+  "name": "@blendfarm/aws-adapters",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reserved boundary for M02 AWS SDK adapters"
+}

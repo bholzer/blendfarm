@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "installationId": "install_smoke",
+  "runId": "run_smoke",
+  "taskId": "000001",
+  "attempt": 1,
+  "batchJobId": "batch_smoke",
+  "configDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "taskKind": "RENDER",
+  "outcome": "SUCCESS",
+  "frameManifests": [
+    {
+      "bucket": "blendfarm-smoke-data",
+      "key": "installations/install_smoke/attempts/run_smoke/000001/1/batch_smoke/manifests/frame-1.json",
+      "versionId": "manifest-version-1",
+      "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "bytes": 1024
+    }
+  ],
+  "actualDevice": {
+    "backend": "CPU",
+    "devices": ["CPU"]
+  }
+}

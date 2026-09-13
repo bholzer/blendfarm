@@ -1,0 +1,67 @@
+[project]
+name = "blendfarm-worker"
+version = "0.1.0"
+description = "Blender render worker and shared protocol validation"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "boto3==1.43.93",
+    "jsonschema==4.26.0",
+    "pillow==12.3.0",
+]
+
+[dependency-groups]
+dev = [
+    "mypy==2.3.1",
+    "pytest==9.1.1",
+    "ruff==0.16.7",
+    "types-boto3[s3,dynamodb,batch,cloudformation,ec2,logs]==1.43.93",
+    "types-jsonschema==4.26.0.20260518",
+]
+
+[tool.uv]
+package = false
+required-version = ">=0.12.11,<0.13"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["node_modules", ".venv", "cdk.out", "dist", "build"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4", "C90", "N", "PIE", "PL", "RUF", "S"]
+# PLR1702 is the only enabled preview rule; the explicit flag prevents broader opt-in.
+extend-select = ["PLR1702"]
+preview = true
+explicit-preview-rules = true
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pylint]
+max-args = 5
+max-branches = 10
+max-returns = 6
+max-statements = 50
+max-nested-blocks = 3
+
+[tool.ruff.lint.per-file-ignores]
+# Assertions and representative numeric values describe test expectations.
+"**/tests/**" = ["S101", "PLR2004"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+pretty = true
+show_error_codes = true
+namespace_packages = true
+explicit_package_bases = true
+mypy_path = ["."]
+files = ["."]
+exclude = ["(^|/)(node_modules|\\.venv|cdk\\.out|dist|build|\\.git)(/|$)"]
+
+[tool.pytest.ini_options]
+testpaths = ["workers", "tools", "fixtures"]
+pythonpath = ["."]
+addopts = "--strict-config --strict-markers -ra"
+filterwarnings = ["error"]

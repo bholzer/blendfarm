@@ -1,0 +1,45 @@
+{
+  "name": "blendfarm",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Serverless-first Blender render farm replacement",
+  "type": "module",
+  "packageManager": "npm@11.9.0",
+  "engines": {
+    "node": ">=24.19.0 <25",
+    "npm": ">=11.9.0 <12"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "infra"
+  ],
+  "scripts": {
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm run test && npm run contracts:check && npm run synth",
+    "lint": "npm run lint:ts && npm run lint:python",
+    "lint:ts": "eslint . --max-warnings 0",
+    "lint:python": "uv run --locked --offline ruff check .",
+    "format": "prettier --write . && uv run --locked --offline ruff format .",
+    "format:check": "prettier --check . && uv run --locked --offline ruff format --check .",
+    "typecheck": "npm run typecheck:ts && npm run typecheck:python",
+    "typecheck:ts": "tsc --project tsconfig.json && npm run typecheck --workspaces --if-present",
+    "typecheck:python": "uv run --locked --offline mypy",
+    "test": "npm run test:quality && npm run test:ts && npm run test:python",
+    "test:quality": "node --test tools/quality/*.test.mjs",
+    "test:ts": "npm run test --workspaces --if-present",
+    "test:python": "uv run --locked --offline pytest",
+    "contracts:check": "npm run check:generated --workspace @blendfarm/contracts",
+    "synth": "npm run synth --workspace @blendfarm/infra"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.13.4",
+    "eslint": "10.10.0",
+    "eslint-config-prettier": "10.1.8",
+    "globals": "17.12.0",
+    "prettier": "3.9.6",
+    "tsx": "4.23.13",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.70.0"
+  }
+}

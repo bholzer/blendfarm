@@ -1,0 +1,22 @@
+[
+  {
+    "value": {
+      "": "x"
+    },
+    "canonical": "{\"\":\"x\"}"
+  },
+  {
+    "value": {
+      "number": 1.0,
+      "zero": -0.0
+    },
+    "canonical": "{\"number\":1,\"zero\":0}"
+  },
+  {
+    "value": {
+      "unicode": "café 🎨",
+      "zero": 0
+    },
+    "canonical": "{\"unicode\":\"café 🎨\",\"zero\":0}"
+  }
+]

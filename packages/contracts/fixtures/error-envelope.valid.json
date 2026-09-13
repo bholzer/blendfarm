@@ -1,0 +1,12 @@
+{
+  "error": {
+    "code": "PROFILE_INCOMPATIBLE",
+    "message": "The selected profile does not support this device.",
+    "retryable": false,
+    "requestId": "request_example",
+    "details": {
+      "field": "profileId",
+      "reason": "GPU_BACKEND_UNSUPPORTED"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://blendfarm.dev/contracts/v1/render-configuration.schema.json",
+  "title": "RenderConfiguration",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "source": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/s3Pointer"
+    },
+    "sceneEntry": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/safePath"
+    },
+    "sceneName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "frames": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/frames"
+    },
+    "blenderVersion": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/semver"
+    },
+    "imageDigest": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/digest"
+    },
+    "architecture": {
+      "const": "X86_64"
+    },
+    "devicePolicy": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/devicePolicy"
+    },
+    "render": {
+      "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/renderSettings"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "source",
+    "sceneEntry",
+    "frames",
+    "blenderVersion",
+    "imageDigest",
+    "architecture",
+    "devicePolicy",
+    "render"
+  ],
+  "additionalProperties": false
+}

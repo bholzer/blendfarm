@@ -1,0 +1,218 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://blendfarm.dev/contracts/v1/common.schema.json",
+  "title": "BlendfarmCommon",
+  "definitions": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_-]+(?![\\s\\S])"
+    },
+    "sha256": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}(?![\\s\\S])"
+    },
+    "digest": {
+      "type": "string",
+      "minLength": 71,
+      "maxLength": 71,
+      "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"
+    },
+    "safePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|(?![\\s\\S])))(?!.*//)[^\\\\:\\u0000-\\u001f\\u007f]+(?![\\s\\S])"
+    },
+    "versionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^[^\\u0000-\\u001f\\u007f]+(?![\\s\\S])",
+      "not": {
+        "const": "null"
+      }
+    },
+    "semver": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 32,
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?![\\s\\S])"
+    },
+    "frame": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/frame"
+      },
+      "minItems": 1,
+      "maxItems": 10000,
+      "uniqueItems": true
+    },
+    "devicePolicy": {
+      "type": "string",
+      "enum": ["CPU", "OPTIX", "OPTIX_WITH_CUDA_FALLBACK"]
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "SUCCESS",
+        "DUPLICATE_EXECUTION",
+        "CANCELLED",
+        "INVALID_SCENE",
+        "INCOMPATIBLE_RUNTIME",
+        "RESOURCE_EXHAUSTED",
+        "TRANSIENT_IO",
+        "RENDER_FAILED",
+        "INTERNAL_WORKER_ERROR"
+      ]
+    },
+    "s3Pointer": {
+      "type": "object",
+      "properties": {
+        "bucket": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 63,
+          "pattern": "^[a-z0-9][a-z0-9.-]+[a-z0-9](?![\\s\\S])"
+        },
+        "key": {
+          "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/safePath"
+        },
+        "versionId": {
+          "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/versionId"
+        },
+        "sha256": {
+          "$ref": "https://blendfarm.dev/contracts/v1/common.schema.json#/definitions/sha256"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 85899345920
+        }
+      },
+      "required": ["bucket", "key", "versionId", "sha256"],
+      "additionalProperties": false
+    },
+    "renderSettings": {
+      "type": "object",
+      "properties": {
+        "engine": {
+          "const": "CYCLES"
+        },
+        "resolutionX": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        },
+        "resolutionY": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        },
+        "resolutionPercentage": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "samples": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "format": {
+          "enum": ["PNG", "OPEN_EXR"]
+        }
+      },
+      "required": [
+        "engine",
+        "resolutionX",
+        "resolutionY",
+        "resolutionPercentage",
+        "samples",
+        "format"
+      ],
+      "additionalProperties": false
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "runtimeSeconds": {
+          "type": "integer",
+          "minimum": 60,
+          "maximum": 259200
+        },
+        "scratchBytes": {
+          "type": "integer",
+          "minimum": 1048576,
+          "maximum": 85899345920
+        },
+        "maxExpandedSourceBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 42949672960
+        }
+      },
+      "required": ["runtimeSeconds", "scratchBytes", "maxExpandedSourceBytes"],
+      "additionalProperties": false
+    },
+    "actualDevice": {
+      "type": "object",
+      "properties": {
+        "backend": {
+          "enum": ["CPU", "OPTIX", "CUDA"]
+        },
+        "devices": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true
+        }
+      },
+      "required": ["backend", "devices"],
+      "additionalProperties": false
+    },
+    "workerError": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "enum": [
+            "DUPLICATE_EXECUTION",
+            "CANCELLED",
+            "INVALID_SCENE",
+            "INCOMPATIBLE_RUNTIME",
+            "RESOURCE_EXHAUSTED",
+            "TRANSIENT_IO",
+            "RENDER_FAILED",
+            "INTERNAL_WORKER_ERROR"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "providerReason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        }
+      },
+      "required": ["code", "message"],
+      "additionalProperties": false
+    }
+  },
+  "$comment": "Canonical shared primitives. IDs are opaque; limits are application envelopes, not AWS or Blender service guarantees."
+}

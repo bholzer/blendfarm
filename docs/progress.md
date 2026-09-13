@@ -9,13 +9,13 @@ is not implemented and this branch is not an installable release.
 
 ## Work allocation
 
-| Workstream | Owned paths | Delivery |
-| --- | --- | --- |
-| Foundation | Root tooling, CI, quality scripts, future app boundaries | Pinned, repeatable quality checks |
-| Contracts | `packages/contracts`, `workers/contracts` | Shared validated worker protocol and fixtures |
-| Worker | `workers/blender`, `fixtures/scenes` | CPU/GPU worker, images, sample generation, behavior tests |
-| Infrastructure | `infra`, `tools/smoke`, network smoke guide | No-NAT stack, assertions, bounded AWS test procedure |
-| Orchestrator | Plan, decisions, progress, integration | Independent review, fixes, validation, publication |
+| Workstream     | Owned paths                                              | Delivery                                                  |
+| -------------- | -------------------------------------------------------- | --------------------------------------------------------- |
+| Foundation     | Root tooling, CI, quality scripts, future app boundaries | Pinned, repeatable quality checks                         |
+| Contracts      | `packages/contracts`, `workers/contracts`                | Shared validated worker protocol and fixtures             |
+| Worker         | `workers/blender`, `fixtures/scenes`                     | CPU/GPU worker, images, sample generation, behavior tests |
+| Infrastructure | `infra`, `tools/smoke`, network smoke guide              | No-NAT stack, assertions, bounded AWS test procedure      |
+| Orchestrator   | Plan, decisions, progress, integration                   | Independent review, fixes, validation, publication        |
 
 ## Evidence and review
 

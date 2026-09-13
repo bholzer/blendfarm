@@ -1,0 +1,7 @@
+{
+  "name": "@blendfarm/control",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reserved boundary for the M02 Lambda control application"
+}
