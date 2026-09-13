@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1.7
+# syntax=docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
 # Use python:3.12.14-slim-bookworm@sha256:<verified manifest digest>.
 # Both values are required release inputs, not defaults or certification claims.
 ARG PYTHON_BASE_IMAGE

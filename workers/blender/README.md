@@ -1,9 +1,10 @@
 # Blender worker: M01 implementation
 
-The worker implements the real S3/DynamoDB/Blender path, with local fake-based
-verification. **It has not passed a real Blender, image build, GPU, or cold AWS
-acceptance test.** The release catalog is intentionally empty. M02 and the full
-application remain blocked on M01 evidence.
+The worker implements the S3/DynamoDB/Blender path. Local linux/amd64 CPU and GPU
+candidate images now build, and the CPU candidate rendered the real Blender
+4.5.13 LTS fixture with networking disabled as UID/GID 10001. **NVIDIA rendering,
+regional image publication, cold AWS networking, and drain remain unverified.**
+The release catalog stays empty; M02 and the full application remain blocked on M01.
 
 ## Container contract
 
@@ -52,6 +53,13 @@ scene with scripts disabled and applies frozen settings after opening **and afte
 every frame evaluation**, because animated Cycles settings can otherwise restore
 CPU selection or old samples. The runtime probe is a separate small process;
 one scene-loading Blender process serves the task's whole frame chunk.
+
+The exact release check uses `bpy.app.version`, not the human-readable banner
+(which includes ` LTS`). Scene dependencies must exist beneath the resolved source
+root or Blender's image-owned system `DATAFILES` directory. The latter contains
+factory brush assets referenced by ordinary packed scenes; it is not permission
+to use arbitrary host files. Symlinks resolving outside both roots still fail.
+The nonroot container uses `/scratch` as its writable home/cache root.
 
 Blender runs in a process group with background mode, factory defaults, disabled
 auto-execution and explicit Python-failure exit code. The wrapper sends one frame

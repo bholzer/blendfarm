@@ -17,6 +17,8 @@ REPOSITORY = Path(__file__).resolve().parents[3]
 def parse_arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-image", required=True)
+    parser.add_argument("--oci-output", type=Path, help="Also export a local OCI image layout")
+    parser.add_argument("--metadata-file", type=Path, help="Write BuildKit result digests")
     parser.add_argument("--blender-archive", required=True, type=Path)
     parser.add_argument("--blender-sha256", required=True)
     parser.add_argument("--blender-version", required=True)
@@ -60,7 +62,10 @@ def main() -> None:
         copy_context(context, options)
         command = [
             "docker",
+            "buildx",
             "build",
+            "--output",
+            "type=docker",
             "--platform",
             "linux/amd64",
             "--network",
@@ -72,8 +77,17 @@ def main() -> None:
             "--tag",
             options.tag,
         ]
+        if options.metadata_file is not None:
+            command.extend(["--metadata-file", str(options.metadata_file.resolve())])
+        base_image = options.base_image
+        if base_image.startswith("oci-layout://"):
+            command.extend(["--build-context", f"runtime-base={base_image}"])
+            base_image = "runtime-base"
+        if options.oci_output is not None:
+            # Keep OCI last: BuildKit uses the last exporter's descriptor in index/metadata.
+            command.extend(["--output", f"type=oci,dest={options.oci_output.resolve()},tar=false"])
         for key, value in {
-            "BASE_IMAGE": options.base_image,
+            "BASE_IMAGE": base_image,
             "BLENDER_VERSION": options.blender_version,
             "BLENDER_SHA256": options.blender_sha256,
             "WORKER_VARIANT": options.variant,

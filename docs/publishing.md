@@ -1,11 +1,15 @@
 # Publishing the rebuild branch
 
-The local rebuild is an orphan branch named `rebuild/serverless-v1`. Legacy `main`
-is unchanged. GitHub rejected the initial write with HTTP 403, so there is no
-verified remote rebuild branch or remote CI run from this session.
+The rebuild is an orphan branch named `rebuild/serverless-v1`. Legacy `main`
+is unchanged. The initial integration write failed with HTTP 403; access is now
+restored. On 2026-09-13, `git push origin rebuild/serverless-v1` succeeded with
+`Everything up-to-date`. GitHub's branch API returned
+`725eb8bd67a080114df2c6062e0a2befe3176bc9`, matching the preserved local tip.
+The [Quality workflow](https://github.com/bholzer/blendfarm/actions/runs/34783501761)
+passed for that revision. Remote `main` still points to
+`d8cd1de87eb2fb24325884bfc2ee4f6a1739b5e6`.
 
-Once the repository connection has write access, publish this branch without
-rewriting any existing branch:
+Publish subsequent reviewed commits on this branch without rewriting any branch:
 
 ```sh
 git push origin rebuild/serverless-v1

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import io
+import json
 from dataclasses import dataclass
 from pathlib import Path
 from types import SimpleNamespace
@@ -8,7 +10,13 @@ from typing import Any
 import pytest
 
 from workers.blender.devices import Device, DeviceUnavailableError, select_device
-from workers.blender.driver import apply_settings, configure_device
+from workers.blender.driver import (
+    SceneUnsupportedError,
+    apply_settings,
+    configure_device,
+    run_driver,
+    validate_scene,
+)
 
 
 @dataclass
@@ -32,6 +40,53 @@ class Preferences:
 
 def test_cpu_does_not_access_gpu_preferences() -> None:
     assert configure_device(SimpleNamespace(), "CPU") == {"backend": "CPU", "devices": ["CPU"]}
+
+
+def test_runtime_probe_accepts_exact_numeric_lts_release() -> None:
+    bpy = SimpleNamespace(app=SimpleNamespace(version=(4, 5, 13), version_string="4.5.13 LTS"))
+    channel = io.StringIO()
+    config = {"request": {"blenderVersion": "4.5.13", "devicePolicy": "CPU"}, "probe": True}
+
+    run_driver(bpy, config, channel)
+
+    assert json.loads(channel.getvalue()) == {
+        "event": "RUNTIME_READY",
+        "actualDevice": {"backend": "CPU", "devices": ["CPU"]},
+    }
+
+
+def test_runtime_probe_rejects_different_numeric_release() -> None:
+    bpy = SimpleNamespace(app=SimpleNamespace(version=(4, 5, 12), version_string="4.5.12 LTS"))
+    channel = io.StringIO()
+    config = {"request": {"blenderVersion": "4.5.13", "devicePolicy": "CPU"}, "probe": True}
+
+    with pytest.raises(DeviceUnavailableError):
+        run_driver(bpy, config, channel)
+
+    assert channel.getvalue() == ""
+
+
+def test_bundled_dependency_symlink_cannot_escape_runtime(tmp_path: Path) -> None:
+    source = tmp_path / "source"
+    source.mkdir()
+    datafiles = tmp_path / "runtime-data"
+    datafiles.mkdir()
+    outside = tmp_path / "outside.blend"
+    outside.write_bytes(b"not a packaged dependency")
+    link = datafiles / "brush.blend"
+    link.symlink_to(outside)
+    bpy = SimpleNamespace(
+        utils=SimpleNamespace(
+            system_resource=lambda _: str(datafiles),
+            blend_paths=lambda **_: [str(link)],
+        )
+    )
+    scene = SimpleNamespace(
+        render=SimpleNamespace(use_multiview=False), camera=object(), node_tree=None
+    )
+
+    with pytest.raises(SceneUnsupportedError):
+        validate_scene(bpy, scene, source)
 
 
 def test_gpu_disables_cpu_and_nonselected_backends() -> None:
@@ -75,7 +130,6 @@ def test_saved_scene_settings_do_not_overwrite_explicit_override(document: dict[
 def test_frame_evaluation_cannot_restore_cpu_or_old_settings(
     document: dict[str, Any], monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    import io  # noqa: PLC0415 - driver channel fixture.
     from unittest.mock import MagicMock  # noqa: PLC0415 - driver channel fixture.
 
     from workers.blender.driver import render_commands  # noqa: PLC0415 - narrow driver test.

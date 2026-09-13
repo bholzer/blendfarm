@@ -63,9 +63,13 @@ def validate_scene(bpy: Any, scene: Any, source_root: Path) -> None:
     if scene.camera is None:
         raise SceneUnsupportedError("Selected scene has no camera")
     check_output_nodes(scene.node_tree, set())
+    allowed_roots = [source_root]
+    if datafiles := bpy.utils.system_resource("DATAFILES"):
+        # Factory scenes reference assets shipped in the immutable Blender runtime.
+        allowed_roots.append(Path(datafiles).resolve())
     for dependency in bpy.utils.blend_paths(absolute=True, packed=False):
         path = Path(dependency).resolve()
-        if not path.is_relative_to(source_root) or not path.exists():
+        if not path.exists() or not any(path.is_relative_to(root) for root in allowed_roots):
             raise SceneUnsupportedError("Scene has missing or out-of-package external dependencies")
 
 
@@ -99,7 +103,7 @@ def render_commands(bpy: Any, scene: Any, config: dict[str, Any], channel: TextI
 
 def run_driver(bpy: Any, config: dict[str, Any], channel: TextIO) -> None:
     request = config["request"]
-    if bpy.app.version_string != request["blenderVersion"]:
+    if bpy.app.version != tuple(int(part) for part in request["blenderVersion"].split(".")):
         raise DeviceUnavailableError("Blender version does not match immutable request")
     if config.get("probe"):
         actual = configure_device(bpy, request["devicePolicy"])
