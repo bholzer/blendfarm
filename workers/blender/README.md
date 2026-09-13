@@ -16,14 +16,14 @@ python -m workers.blender \
   --manifest-version "$MANIFEST_VERSION" --manifest-sha256 "$MANIFEST_SHA256"
 ```
 
-| Environment | Meaning |
-|---|---|
-| `BF_COORDINATION_TABLE` | Precreated attempt-coordination table; legacy alias `BLENDFARM_COORDINATION_TABLE` accepted |
-| `BLENDFARM_INSTALLATION_ID` | Required installation identity pinned by the job definition |
-| `AWS_BATCH_JOB_ID` | Physical Batch job ID supplied by AWS |
-| `AWS_REGION` | Regional SDK target supplied by the job definition |
-| `BF_SCRATCH_ROOT` | Writable task-local root; default `/scratch` |
-| `BLENDER_BIN` | Image-owned exact binary; default `/opt/blender/blender` |
+| Environment                 | Meaning                                                                                     |
+| --------------------------- | ------------------------------------------------------------------------------------------- |
+| `BF_COORDINATION_TABLE`     | Precreated attempt-coordination table; legacy alias `BLENDFARM_COORDINATION_TABLE` accepted |
+| `BLENDFARM_INSTALLATION_ID` | Required installation identity pinned by the job definition                                 |
+| `AWS_BATCH_JOB_ID`          | Physical Batch job ID supplied by AWS                                                       |
+| `AWS_REGION`                | Regional SDK target supplied by the job definition                                          |
+| `BF_SCRATCH_ROOT`           | Writable task-local root; default `/scratch`                                                |
+| `BLENDER_BIN`               | Image-owned exact binary; default `/opt/blender/blender`                                    |
 
 Pointer arguments can alternatively use `BLENDFARM_MANIFEST_BUCKET`,
 `BLENDFARM_MANIFEST_KEY`, `BLENDFARM_MANIFEST_VERSION_ID`, and
@@ -103,17 +103,17 @@ later milestones and must not be advertised by a release until implemented and
 validated. Trusted-owner scenes remain the security boundary; disabling script
 auto-run is not a hostile-scene sandbox.
 
-| Exit | Outcome |
-|---|---|
-| 0 | SUCCESS |
-| 10 | DUPLICATE_EXECUTION |
-| 20 | CANCELLED |
-| 30 | INVALID_SCENE |
-| 31 | INCOMPATIBLE_RUNTIME |
-| 32 | RESOURCE_EXHAUSTED |
-| 40 | TRANSIENT_IO |
-| 50 | RENDER_FAILED |
-| 70 | INTERNAL_WORKER_ERROR |
+| Exit | Outcome               |
+| ---- | --------------------- |
+| 0    | SUCCESS               |
+| 10   | DUPLICATE_EXECUTION   |
+| 20   | CANCELLED             |
+| 30   | INVALID_SCENE         |
+| 31   | INCOMPATIBLE_RUNTIME  |
+| 32   | RESOURCE_EXHAUSTED    |
+| 40   | TRANSIENT_IO          |
+| 50   | RENDER_FAILED         |
+| 70   | INTERNAL_WORKER_ERROR |
 
 Missing exact S3 keys/versions are deterministic input failures. Access denial,
 missing installation resources or credentials, and incompatible image/device
