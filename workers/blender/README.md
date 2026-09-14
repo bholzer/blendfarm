@@ -1,10 +1,14 @@
 # Blender worker: M01 implementation
 
 The worker implements the S3/DynamoDB/Blender path. Local linux/amd64 CPU and GPU
-candidate images now build, and the CPU candidate rendered the real Blender
-4.5.13 LTS fixture with networking disabled as UID/GID 10001. **NVIDIA rendering,
-regional image publication, cold AWS networking, and drain remain unverified.**
-The release catalog stays empty; M02 and the full application remain blocked on M01.
+candidate images build, and real CPU fixtures render with networking disabled as
+UID/GID 10001. The authorized AWS continuation completed cold utility/CPU and
+NVIDIA L4 OptiX renders, validated versioned outputs and claims, exercised separate
+S3/ECR/logging denials and recovery, and observed physical drain. The first cloud
+fixture failure and subsequent generator/relocation correction remain documented,
+not hidden. See [progress](../../docs/progress.md) and the
+[live review](../../docs/reviews/2026-09-13-live-worker.md). The release catalog
+stays empty until the remaining M01 gates pass.
 
 ## Container contract
 
@@ -152,6 +156,11 @@ uv run python -m workers.blender.smoke \
   --blender-bin "$BLENDER_BIN" --blender-version "$BLENDER_VERSION" \
   --device-policy CPU --output /tmp/blendfarm-cpu-smoke
 ```
+
+The smoke retains `sample.blend`, renders a copied/relocated source through the
+production preparation helper, then removes its temporary workspace after Blender
+exits. Reusing the same output directory is supported. Check command success:
+previous output/report files can remain after a failed run.
 
 Repeat for `OPTIX` on the candidate NVIDIA host. The local report labels its scope
 `LOCAL_BLENDER_ONLY`. Follow `images/README.md` for digest-pinned build inputs and

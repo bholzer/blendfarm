@@ -5,9 +5,10 @@ client, serverless control application, immutable S3 assets, and AWS Batch worke
 that scale to zero. The default network has no NAT gateway or paid interface
 endpoints.
 
-**Status:** foundation and worker/network smoke preparation. This branch is not a
-usable application or published release. Real AWS CPU/GPU cold-start validation
-must pass before the full application is built.
+**Status:** foundation and an exercised worker/network candidate. Real cold AWS
+utility/CPU and NVIDIA OptiX renders, permission failures/recovery, and physical
+drain have been observed. M01 remains open for distribution and release-clearance
+gates; this branch is not a usable application or published release.
 
 The implementation contract is [the plan](docs/implementation-plan.md). Read
 [current progress](docs/progress.md) for test evidence, unresolved gates, and the

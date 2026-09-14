@@ -1,4 +1,4 @@
-# Local validation evidence
+# Validation evidence
 
 Date: 2026-09-13. Branch: `rebuild/serverless-v1`.
 
@@ -10,6 +10,9 @@ the worker README. Later handoff commits contain documentation only.
 The sections below through "Evidence not obtained" describe the original stage.
 The [continuation](#continuation-local-runtime-and-aws-readiness) records the
 subsequent real local builds/renders and restored AWS/GitHub access separately.
+The [authorized live continuation](#authorized-live-continuation) records the
+later real AWS executions and cleanup. Earlier no-cloud statements are historical
+stage snapshots, not the current milestone state.
 
 ## Aggregate result
 
@@ -234,3 +237,107 @@ Real NVIDIA/AMI compatibility, regional image pulls, AWS claims/logs/S3/network,
 cold startup, permission-removal behavior, V20 drain, cross-account distribution,
 and vulnerability/license clearance remain unverified. The supported catalog
 stays empty and M02–M08 remain unstarted.
+
+## Authorized live continuation
+
+Session date: 2026-09-13; provider timestamps span 2026-09-13–14 UTC.
+Starting branch revision: `754e55c505d17b71b879903961d290a4cbcaaf2f`.
+This stage is a trusted-candidate smoke, not a release or full M01 certification.
+
+### Local checks and real regressions
+
+The completed `npm run format && npm run check` aggregate returned **0**:
+
+| Layer                              | Passing cases |
+| ---------------------------------- | ------------: |
+| Executable lint policy             |             4 |
+| TypeScript shared contracts        |            67 |
+| CDK infrastructure assertions      |             5 |
+| Python contracts, worker and smoke |           149 |
+| **Total**                          |       **225** |
+
+ESLint/Ruff, both format checks, strict TypeScript, strict mypy (37 source files),
+generated-contract drift and offline infrastructure synthesis also passed.
+`build/aggregate-live-check.log` preserves this command output. The synthesized
+template SHA-256 remained identical to the reviewed deployed template.
+
+Real Blender verification covered save-time factory-asset relocation failure,
+the corrected generator, production `prepare_scene`, and two successful repeated
+local CPU runs in the same output directory. The immutable cloud production
+runtime stayed unchanged; the embedded developer smoke helper is older than the
+corrected local helper. Observer host-retirement regression: **2 failed / 2 passed
+before**, all **17 observation tests passed after**; the corrected CLI then ran
+against the actual terminated AWS host and observed drain without falsely
+crediting missing historical fields.
+
+### Live worker, permission and drain evidence
+
+The [live review](reviews/2026-09-13-live-worker.md) records exact physical job IDs,
+source identity, timing observations, independent review scopes and limitations.
+The corrected CPU/utility image was
+`sha256:b7f9ba161559a3113a3046346ad804a3b24a5ac4b9a5714699eb9f4aa2ea070d`;
+GPU was `sha256:033f756137152abf5c293ec5de71311ecf1abdda0f18a18cbe43e14e83036de1`.
+These regional manifests were independently read and rehashed before cleanup.
+They are no longer pullable from the deleted test repositories.
+
+Successful utility/CPU/GPU Spot baselines produced one actual 320 × 180 PNG each,
+at eight samples, with matching immutable input/output versions, checksums,
+decoded pixels, request/configuration and winning claim/execution identity.
+Main visually inspected the actual AWS frames. GPU used OptiX/NVIDIA L4 on
+g6.xlarge, pinned AMI `ami-0330691dbc11ff3d6`, encrypted 120 GiB gp3 root.
+ECS reported driver 580.159.03; direct `nvidia-smi` and metadata-endpoint
+enforcement were not tested.
+
+Exactly **eight** physical jobs ran, including the retained original
+INVALID_SCENE utility failure and its separately authorized retry. Each had one
+Batch attempt. Separate S3/ECR/CloudWatch denials produced the expected actionable
+failure with no successful frame; both affected roles were restored before the
+final successful utility recovery. No automatic Batch replacement, On-Demand
+GPU fallback, quota increase or type/region expansion occurred. Provider-internal
+initialization retries are not hidden.
+
+All eight executions settled and physical capacity drained. Utility/CPU startup,
+image-pull and render durations are separate measurements, not performance
+guarantees. Original GPU observer errors and the observation gap remain visible;
+its later drain time is bounded, not invented. Negative-startup observers
+correctly lack worker claim/pull evidence, while the final recovered utility
+has a complete, zero-error 88-snapshot session.
+
+### Cleanup and preserved evidence
+
+By **2026-09-14 01:40:16Z**, the exact dedicated stack was DELETE_COMPLETE and its
+active name was absent. All **30 S3 object versions** (3,716,548 bytes), **8
+coordination items**, **7 complete log streams**, and **4 regional image
+revisions' manifests/scans** were preserved before the authorized retained
+bucket/table/log-group and two publisher repositories were deleted.
+
+CloudFormation removed reserved stack tags from the retained S3 bucket.
+Cleanup paused and reconciled its immutable stack DELETE_SKIPPED binding,
+unchanged installation/purpose tags and all 30 unchanged version IDs/lengths.
+No namesake was adopted. Table ARN/creation/items and log-stream names/creation
+times also matched; final log cursors showed no data added since preservation.
+
+Typed absence and exact empty inventories cover the retained data resources,
+VPC/network, queues/compute environments, Auto Scaling group, both launch
+templates, roles/profile and exact GPU ENI/EBS. The host was already terminated;
+no manual host/ENI/EBS deletion was needed. Both exact publisher describes return
+RepositoryNotFoundException after fresh identity/creation/tag/policy/all-revision
+guards. Raw proof: `build/smoke/live-20260913/cleanup-result.json` and numbered
+receipts; full retained data: `retained-data/`.
+
+Historical Batch jobs, inactive definition revisions/ECS clusters and the
+terminated host remain visible. The `instant` fleet record
+`fleet-0bb777b7-64a4-66a7-2c12-2baa3b59a1cb` is still labelled active but references
+only that terminated host; its Auto Scaling group and templates are absent.
+AWS defines `instant` as a
+[synchronous one-time request](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-fleet-request-type.html),
+not capacity maintenance. It was left unchanged. Existing environments and
+account service-linked roles were not deleted; no empty-account claim is made.
+
+### Remaining gate
+
+G03 no-enrollment distribution is not proved by individually allowing this
+sandbox account. Corrected scans retain **34 findings per image, four critical**;
+trusted-fixture acceptance is not production/untrusted-scene or license clearance.
+Final billing is unverified, and the $10 + $2 contingencies were not hard caps.
+The supported catalog remains empty; M01 remains open and M02–M08 unstarted.

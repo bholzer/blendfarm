@@ -6,6 +6,7 @@ from pathlib import Path
 from .collect import collect
 from .common import PROFILES
 from .inventory import inventory
+from .observe import observe
 from .prepare import prepare
 from .run import run
 
@@ -29,8 +30,24 @@ def main() -> None:
     ):
         command = commands.add_parser(name, help=help_text)
         command.add_argument("--work-dir", type=Path, required=True)
+    observer = commands.add_parser(
+        "observe", help="Read-only cold-start evidence; never submits, stops, or certifies a gate"
+    )
+    observer.add_argument("--work-dir", type=Path, required=True)
+    observer.add_argument(
+        "--max-seconds",
+        type=int,
+        required=True,
+        help="Hard observation deadline, 1..1800 seconds, including time awaiting run",
+    )
     args = parser.parse_args()
-    {"prepare": prepare, "run": run, "collect": collect, "inventory": inventory}[args.command](args)
+    {
+        "prepare": prepare,
+        "run": run,
+        "collect": collect,
+        "inventory": inventory,
+        "observe": observe,
+    }[args.command](args)
 
 
 if __name__ == "__main__":

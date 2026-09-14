@@ -49,10 +49,13 @@ at or before it (`20260913T121239Z`). Captured release metadata:
 `Dockerfile.base` uses only those two snapshot repositories and records installed
 OS versions in `/usr/share/blendfarm/os-packages.txt`. APT still verifies archive
 signatures; only snapshot expiry checks are disabled. Downloading InRelease bytes
-here did not independently verify their signatures. Installing the named Blender
-libraries is not a full upgrade of every package inherited from the pinned Python
-image. Review the resulting package inventory and current advisories before
-publication; digest pinning and snapshot freshness alone do not clear CVEs.
+here did not independently verify their signatures. The base now upgrades
+inherited packages from those same immutable repositories before installing
+Blender libraries. Installing only the named libraries previously left an
+available PCRE2 security update unapplied; rebuilt candidates include
+`libpcre2-8-0 10.42-1+deb12u1`. Review the resulting inventory and all scan findings:
+applying available snapshot upgrades does not clear unfixed CVEs or Blender's
+separately bundled dependencies.
 
 ## Download and verify without building
 
@@ -185,8 +188,10 @@ The numeric release pin remains exact; a mismatch fails the build.
 
 Both variants run as UID/GID 10001 without privileged mode and use task-local
 `/scratch`. The official Blender distribution remains intact. GPU hosts must
-supply NVIDIA devices and driver libraries through the NVIDIA container runtime;
-no CUDA/OptiX compatibility follows from the environment declarations.
+supply NVIDIA devices and driver libraries through the NVIDIA container runtime.
+The GPU variant requests `compute,utility,graphics`: `graphics` is required to
+mount the OptiX ray-tracing libraries, not to open a display or network port.
+The capability declaration alone does not establish CUDA/OptiX compatibility.
 
 After local builds, preserve each OCI layout, metadata file, OS inventory, exact
 binary `--version` and `--help`, and fixture outputs. Registry publication requires
@@ -214,8 +219,13 @@ provided the matching `blender-v4.5-release` sources at commit
   rejects unsupported driver ABI and pre-Maxwell devices. Confirm the selected
   AL2023 AMI's real driver and actual OptiX rendering; metadata cannot close G02.
 
-Required evidence still includes real NVIDIA GPU/AMI rendering with the requested
-device and no silent CPU fallback, regional publication and cross-account pulls,
-cold AWS network observations, drain inventory, and vulnerability/license review
-of the resulting bytes. G01–G04 and V20 remain open. Local OCI objects are not
-published ECR objects, even when their hashes are verified.
+The [authorized live baseline](../../../docs/reviews/2026-09-13-live-worker.md)
+subsequently rendered with OptiX on an NVIDIA L4 using the pinned AL2023 AMI,
+published and pulled exact regional candidates across the two authorized accounts,
+and captured cold networking and physical drain. ECS reported driver 580.159.03;
+no direct `nvidia-smi` probe or metadata-endpoint enforcement test is claimed.
+The individually allowed account does not prove G03 no-enrollment distribution.
+The corrected images retain 34 native scan findings each, including four rated
+critical; trusted-fixture acceptance is not release security/license clearance.
+The supported catalog remains empty. See current progress for candidate cleanup.
+Local OCI digests and regional ECR digests remain distinct identities.

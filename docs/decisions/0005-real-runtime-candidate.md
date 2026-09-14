@@ -47,3 +47,54 @@ network, public image distribution, vulnerability clearance, or V20 drain.
 
 M01 remains open. The supported-image catalog stays empty until the required
 live compatibility/network/distribution and drain evidence exists.
+
+## Continuation: live fixture relocation failure
+
+The first authorized cold Fargate task pulled the corrected regional image,
+claimed its work, and reached the CPU runtime probe, but rejected the scene and
+published no frames. Saving the factory scene with Blender's default relative
+remapping changed its image-owned brush reference into a generation-directory
+relative path. After production relocation it resolved beneath `/scratch/opt/`,
+not `/opt/blender/`, and did not exist.
+
+The generator now saves with `relative_remap=False`, preserving the pinned
+runtime's absolute asset paths. The validator's existence, resolved-root and
+symlink boundaries remain unchanged; no filename whitelist or path repair was
+introduced. This proves the generated fixture in the pinned image layout, not
+arbitrary packed files or Blender installations.
+
+The local smoke now copies its generated scene into a fresh temporary workspace
+and invokes production `prepare_scene` before opening it. The strengthened smoke
+reproduced `INVALID_SCENE` before the generator fix and rendered afterward.
+Independent review found that a fixed source subdirectory broke repeated runs;
+the temporary workspace correction then passed two real CPU runs with the same
+output directory. The original generated sample is retained, and the temporary
+workspace is removed only after Blender exits.
+
+An additional probe checked the released binary's packed-path behavior. Despite
+its contradictory embedded docstring, the existing `packed=False` excluded the
+probe's packed image path and rejected a missing unpacked image. That argument
+was not changed. This generated/in-memory probe is not general saved/reopened
+packed-resource certification.
+
+The updated smoke helper is a developer tool; the 16 production Python files
+remain identical to the published images. Their embedded older smoke helper is
+not the corrected local verification path. Keep that distinction in image/source
+evidence and include the current helper in the next build.
+
+## Continuation: live evidence remains scoped
+
+The corrected trusted fixture subsequently passed cold utility/CPU and NVIDIA L4
+OptiX rendering, separate permission failures/recovery and physical drain. The
+observer preserves original failures and accepts a missing VPC only on the exact
+ECS-bound terminated host, without awarding new historical AMI/address evidence.
+This changes evidence handling, not the worker's dependency/security boundary.
+
+The pinned base now upgrades inherited packages from the same immutable snapshot
+before adding libraries; the actual PCRE2 backport removed six findings per image.
+The remaining 34 findings, including four critical, are not suppressed. The
+trusted-fixture decision is not production/untrusted-scene or license clearance.
+The exclusive test repositories were deleted after preserving evidence; their
+digests are historical identities, not supported release references. G03's
+no-enrollment distribution gate remains open, so no catalog entry or M02 cutover
+is justified. See the live review and current progress for exact evidence.

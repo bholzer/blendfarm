@@ -21,7 +21,7 @@ WAIT_SECONDS = 1800
 TERMINAL = {"SUCCEEDED", "FAILED"}
 
 
-def client(service: Literal["s3", "dynamodb", "batch", "ec2", "logs"], region: str) -> Any:
+def client(service: Literal["s3", "dynamodb", "batch", "ec2", "ecs", "logs"], region: str) -> Any:
     """One attempt is deliberate: SubmitJob is not idempotent."""
     return boto3.client(
         service,

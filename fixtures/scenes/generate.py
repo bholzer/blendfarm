@@ -36,7 +36,8 @@ def main() -> None:
     cube.keyframe_insert(data_path="rotation_euler", frame=2)
     bpy.ops.file.pack_all()
     options.output.parent.mkdir(parents=True, exist_ok=True)
-    bpy.ops.wm.save_as_mainfile(filepath=str(options.output.resolve()))
+    # Runtime-owned asset paths must survive relocation into a worker's source root.
+    bpy.ops.wm.save_as_mainfile(filepath=str(options.output.resolve()), relative_remap=False)
     print(f"Generated {options.output} with Blender {bpy.app.version_string}")
 
 

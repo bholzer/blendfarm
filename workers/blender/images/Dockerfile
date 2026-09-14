@@ -43,4 +43,4 @@ FROM common AS gpu
 # availability is certified by this environment declaration. The driver probes it.
 ENV BLENDFARM_IMAGE_VARIANT=gpu \
     NVIDIA_VISIBLE_DEVICES=all \
-    NVIDIA_DRIVER_CAPABILITIES=compute,utility
+    NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics

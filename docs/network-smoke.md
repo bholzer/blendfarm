@@ -1,6 +1,14 @@
 # M01: worker and network proof
 
-This is a developer validation stack, not the finished installer or application. Local candidate images and a real offline CPU fixture have been built and exercised; read-only AWS AMI/quota/pricing evidence is recorded below. No AWS resources or regional images have been published, and no NVIDIA render, cold AWS pull, startup/drain measurement, or V20 evidence exists. M01 remains open until the live procedure succeeds for the exact published digests and GPU AMI.
+This is a developer validation stack, not the finished installer or application.
+The authorized continuation published regional candidates and completed real cold
+utility/CPU and NVIDIA OptiX renders, public-network/claim/output evidence, drain,
+and three distinct permission-removal cases followed by successful recovery.
+See [the live review](reviews/2026-09-13-live-worker.md) and
+[current progress](progress.md) for exact scope, resource cleanup and remaining
+gates. G03 no-enrollment distribution and release security/license clearance are
+not established; M01 is not complete. The readiness snapshot below is historical,
+not a claim that the subsequent live execution did not happen.
 
 ## What the candidate stack contains
 
@@ -241,9 +249,10 @@ If an orphaned instance/volume is not removed by stack-managed cleanup, report
 its exact verified ownership/ID and obtain scoped remediation approval, not a
 broad account cleanup.
 
-**G03 remains unverified:** this account's successful ECR pull would not demonstrate
-fresh-account authenticated publisher distribution. A separate authorized
-publisher/install-account pair and repository-policy test are still required.
+**G03 remains unverified:** the authorized continuation uses `uo-production-admin`
+only for the two dedicated ECR repositories and `uo-sandbox-admin` for installation
+resources. An individually allowed test account proves only that pair's access;
+it does not prove the required no-enrollment release distribution contract.
 
 ## Prepare an authorized AWS run
 
@@ -298,6 +307,23 @@ Use the actual candidate version if the catalog changes. `prepare` uploads a sou
 `run` submits one physical job with SDK retry attempts fixed at one. It records SUBMITTING before calling AWS. A lost response leaves SUBMISSION_UNKNOWN; rerunning discovers the deterministic name and verifies the queue, definition revision, pointer parameters, and correlation tags before adopting it. Zero or multiple matches stop with an actionable error; the tool does not submit again. Keep the working directory until execution settlement. Do not start simultaneous `run` processes for one prepared directory.
 
 The polling window is 30 minutes. Timeout or Ctrl-C persists STOPPING before cancellation, checks for the queued-to-running race, terminates as needed, and waits a further five minutes. Network/API failures can leave stop intent unresolved; rerun the same directory to reconcile, and inspect AWS rather than deleting the stack. AWS runtime limits begin after startup and do not by themselves bound an unavailable queue. No smoke command automatically resubmits a failed frame or switches to On-Demand.
+
+Before `run`, start the read-only observer in a separate terminal with the same
+AWS profile and region:
+
+```sh
+uv run python -m tools.smoke observe \
+  --work-dir build/smoke/utility --max-seconds 1800
+```
+
+Check that `observations/<session>/` contains its first snapshot before submitting. The observer
+waits for the prepared directory's physical job ID, captures task and host evidence
+while ephemeral resources exist, and stops after terminal execution and drain or
+its hard deadline. It never submits, stops, retries, or verifies render outputs;
+continue to run `collect` and `inventory`. Missing or failed reads remain explicitly
+incomplete. ECS driver attributes are provider reports, not a runtime `nvidia-smi`
+probe. Preserve snapshots and `summary.json`; a snapshot reporting complete
+collection is not a milestone certification.
 
 After the utility execution settles and capacity drains, repeat with fresh directories and `--profile cpu`, then `--profile gpu-spot`. Each command prepares only one frame. A GPU failure is a gate failure; do not disguise it with CPU. Select `--profile gpu-ondemand` only as a separately approved capability test.
 
@@ -475,13 +501,25 @@ Manually record the exact image bytes/digest, uncached cold pull, instance/task 
 
 V20 can pass only after all three queues contain no active jobs, no submission/stop ambiguity remains, EC2 instances have terminated, task ENIs and their public addresses are gone, and no paid network resource appeared. Preserve the snapshots and template/image checksums in the milestone evidence report.
 
-Only after confirming settlement and obtaining cleanup authorization, delete the dedicated stack:
+Only after confirming settlement and obtaining cleanup authorization, delete the
+dedicated stack by its immutable ARN from the saved deployment output. Recheck
+account, installation and physical-resource bindings against that saved record;
+do not adopt a new stack merely because its name matches.
 
 ```sh
-aws cloudformation delete-stack --region us-east-2 --stack-name blendfarm-network-smoke
-aws cloudformation wait stack-delete-complete --region us-east-2 --stack-name blendfarm-network-smoke
+STACK_ARN=$(jq -er '.Stacks[0].StackId' build/smoke/outputs.json)
+aws cloudformation delete-stack --region us-east-2 --stack-name "$STACK_ARN"
+aws cloudformation wait stack-delete-complete --region us-east-2 --stack-name "$STACK_ARN"
 ```
 
 S3 data versions, the coordination table, and worker logs have Retain policies. Record these exact names from `inventory.json` and account for their continuing storage charges. Preserve evidence first; explicit deletion of the retained bucket versions/table/log group is a separate cleanup action. Do not assume stack deletion purges retained data, or delete resources by a broad name-prefix search. Recheck the VPC resource inventory and running compute after deletion; preserve any failure reason rather than declaring a clean teardown.
+
+The live test showed that Retain can remove the bucket's reserved CloudFormation
+tags. Reconcile against the archived immutable stack binding, unchanged custom
+installation/purpose tags and exact preserved object-version identities; a bucket
+name alone is not ownership proof. Preserve table creation/ARN/items and complete
+log streams too. Typed absence or successful exact empty inventories establish
+cleanup; an authorization/network error does not. Record inactive or one-shot
+historical provider records separately from live/billable resources.
 
 Sources checked for this implementation: [Batch EC2 image types](https://docs.aws.amazon.com/batch/latest/APIReference/API_Ec2Configuration.html), [compute resource allocation and ceilings](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-batch-computeenvironment-computeresources.html), [Fargate job definitions](https://docs.aws.amazon.com/batch/latest/userguide/fargate-job-definitions.html), and [public-IP job networking](https://docs.aws.amazon.com/batch/latest/APIReference/API_NetworkConfiguration.html). Source descriptions do not substitute for the live G01–G04/V20 gates.
