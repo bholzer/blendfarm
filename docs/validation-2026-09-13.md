@@ -261,6 +261,12 @@ generated-contract drift and offline infrastructure synthesis also passed.
 `build/aggregate-live-check.log` preserves this command output. The synthesized
 template SHA-256 remained identical to the reviewed deployed template.
 
+Final committed aggregate: **`1bc09c449d66e9cbe5a492fc4073c8841acfe065`**,
+`npm run check` returned **0**, with the same **225 tests** and all gates, in
+13.79 seconds. Output: `build/aggregate-live-final-check.log`; machine-readable
+record: `build/smoke/live-20260913/final-quality-check.json`. Subsequent handoff
+corrections are documentation-only.
+
 Real Blender verification covered save-time factory-asset relocation failure,
 the corrected generator, production `prepare_scene`, and two successful repeated
 local CPU runs in the same output directory. The immutable cloud production

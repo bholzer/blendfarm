@@ -90,9 +90,11 @@ worker job role does not pull images and receives no new ECR permissions.
 The attached repository policy omits `Resource`, matching the
 [SetRepositoryPolicy API example](https://docs.aws.amazon.com/AmazonECR/latest/APIReference/API_SetRepositoryPolicy.html).
 The attachment to the exact repository supplies resource scope; this is not an
-identity policy granting access to every repository. Live ECR calls rejected both
-explicit repository-ARN and `"*"` resource fields, then accepted the omitted
-field. Keep the sandbox principal, three pull actions, and exact
+identity policy granting access to every repository. Live ECR rejected the
+Resource-bearing requests and accepted the omitted-Resource form. Those attempts
+did not isolate the cause: the successful CPU request also changed policy input
+from file loading to inline JSON. This is not proof that ECR universally rejects
+those resource fields. Keep the sandbox principal, three pull actions, and exact
 account/repository command guards unchanged.
 
 **This individually allowed test account is enrollment.** Successful sandbox

@@ -152,6 +152,14 @@ deletion was needed. Existing environments and account service-linked roles were
 not deleted. No active/billable resource in the specified test scope was found;
 final billing is still unverified.
 
+`FinalDrainReview` independently accepted the executed scoped cleanup, including
+the detached-bucket reconciliation and explicitly retained one-shot fleet record.
+`FinalHandoffReview` found two documentation defects: an overstated explanation
+for ECR policy rejection and a stale “unexecuted” V11 label. Main corrected both:
+the ECR rejection cause remains unisolated because policy input mode also changed,
+and V11 is recorded as executed while new runs require fresh authorization.
+The original review reports remain preserved rather than rewritten.
+
 ## Qualifications
 
 - Authenticated cross-account pulls prove this individually allowed test account,

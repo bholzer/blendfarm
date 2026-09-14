@@ -329,9 +329,12 @@ After the utility execution settles and capacity drains, repeat with fresh direc
 
 ## V11: individual permission-removal cases
 
-These are **unexecuted, separately authorized failure injections**, not read-only
-readiness checks. Start only after the positive baseline passes and drains. Run
-in Bash from the repository root with the same profile/region exports as above.
+The authorized live continuation completed these three distinct failures and one
+successful recovery, as recorded in the live review. These reusable instructions
+are **mutating failure injections**, not read-only readiness checks; any new run
+needs fresh bounded authorization. Start only after its positive baseline passes
+and drains. Run in Bash from the repository root with the same profile/region
+exports as above.
 Each case uses one fresh Fargate utility task, so an EC2 image cache cannot bypass
 the ECR case. This proves the worker/Fargate execution-role paths only; repeating
 ECR/log denial on an EC2 host requires separate GPU-run authorization, denial on

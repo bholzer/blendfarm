@@ -16,6 +16,10 @@ This live continuation started at
 revision was `732941a797ea760f5ce97ab115daacd17d650aa3`. Earlier implementation
 and validation references remain in [validation evidence](validation-2026-09-13.md).
 
+Live implementation and passing aggregate revision:
+**`1bc09c449d66e9cbe5a492fc4073c8841acfe065`** (`npm run check`, 225 tests, exit 0).
+The subsequent handoff corrections change documentation only.
+
 ## Work allocation and review
 
 The previous foundation/runtime implementation is preserved. Live preparation
@@ -152,8 +156,8 @@ Unrelated local workloads were untouched.
    runnable parameters, mark full M01 complete, or begin M02 prematurely. Any new
    paid execution/publication needs its own bounded authorization.
 
-Next: prepare the no-enrollment distribution test and release-remediation inputs,
-obtain only the necessary expanded publisher authorization, then close the
-remaining evidence/clearance gates before adding a supported catalog entry and
-starting M02. No architecture restart is needed; GitHub and the two AWS profiles
-are no longer access blockers. Legacy `main` remains intact.
+**Paused after this phase at the user's request.** No further deployment,
+publication of release artifacts, or next-milestone work will begin automatically.
+When resumed, the next gate is no-enrollment distribution and release clearance;
+expanded publisher/paid-test authorization is still required. GitHub and the two
+AWS profiles are no longer access blockers. Legacy `main` remains intact.
